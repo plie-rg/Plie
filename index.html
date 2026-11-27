@@ -160,7 +160,7 @@ h1,h2,p{margin:0}
 .original-reports span{font-weight:600}
 .pose-study{margin:26px 0 0;width:min(100%,370px)}
 .pose-study figcaption{color:var(--muted);font-size:.81rem;margin-bottom:4px}
-.pose-trio{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line)}
+.pose-trio{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--line)}
 .pose-trio a{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:8px 2px;text-align:center}
 .pose-trio a+a{border-left:1px solid var(--line)}
 .pose-trio img{display:block;height:70px;width:100%;object-fit:contain}
@@ -328,6 +328,225 @@ h1,h2,p{margin:0}
     transition: transform 180ms ease-out;
   }
 }
+/* The cropped hoop and the original ring-leap illustration scale independently. */
+.plie-poster {
+  position: relative; isolation: isolate; display: grid; align-items: center;
+  min-height: max(510px, calc(100vh - var(--nav-height,74px)));
+  min-height: max(510px, calc(100svh - var(--nav-height,74px)));
+  overflow: hidden; overflow: clip; color: #171511;
+  background: radial-gradient(ellipse at 82% 39%,#f1eee7 0%,#faf8f4 57%);
+}
+.plie-poster__composition { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.plie-poster__hoop {
+  position: absolute; top: 50%; right: -12vw; width: min(75vw,max(65vw,128vh)); width: min(75vw,max(65vw,128svh));
+  height: auto; display: block; transform: translateY(-50%);
+}
+.plie-poster__performer {
+  position: absolute; right: 9%; top: 49%; transform: translateY(-50%);
+  width: min(33.5vw,61vh); width: min(33.5vw,61svh); height: auto; display: block;
+}
+.plie-poster__copy { box-sizing: border-box; position: relative; padding: 46px 0 50px; width: fit-content; max-width: 50%; margin-left: clamp(32px,8.3vw,180px); }
+.plie-poster__places { margin: 0 0 clamp(19px,3.4vh,40px); display: flex; gap: 12px; align-items: center; color: #5f4f3d; font-size: .9rem; line-height: 1.45; letter-spacing: .05em; font-weight: 600; }
+.plie-poster__places::before { content: ""; display: block; width: 32px; height: 1px; background: #8a7357; }
+.plie-poster__title { margin: 0; color: #171511; }
+.plie-poster__signature { width: clamp(200px,min(24.6vw,46vh),410px); height: auto; display: block; }
+.plie-poster__title span {
+  display: block; margin-top: clamp(9px,2.2vh,23px);
+  font: 620 clamp(2.05rem,3.65vw,4.3rem)/1.19 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  letter-spacing: -.082em; word-break: keep-all;
+}
+.plie-poster__courses { margin: 14px 0 0; color: #72695f; font-size: clamp(1rem,1.21vw,1.18rem); line-height: 1.53; letter-spacing: -.025em; }
+.plie-poster__action {
+  display: inline-flex; align-items: center; justify-content: center; margin-top: clamp(24px,4.35vh,45px);
+  min-height: 46px; padding: 10px 24px; box-sizing: border-box; font: 600 .95rem/1.45 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  color: #faf8f4; background: #5f4f3d; border: 1px solid #5f4f3d; border-radius: 100px; text-decoration: none;
+}
+.plie-poster__action:hover { color: #faf8f4; background: #171511; border-color: #171511; }
+.plie-poster__action:focus-visible { outline: 2px solid #171511; outline-offset: 5px; }
+@media (min-aspect-ratio: 19/10) and (min-width: 900px) {
+  .plie-poster__copy { padding-block: 30px; }
+  .plie-poster__hoop { width: max(62vw,109svh); right: -6vw; }
+}
+@media (max-width: 900px) and (min-aspect-ratio: 1/1) {
+  .plie-poster__copy { margin-left: 6.4vw; }
+  .plie-poster__title span { font-size: clamp(1.85rem,4.05vw,2.65rem); }
+  .plie-poster__hoop { width: max(67vw,105svh); right: -13vw; }
+  .plie-poster__performer { right: 4.2%; width: min(40vw,61svh); }
+}
+@media (max-aspect-ratio: 1/1) {
+  .plie-poster {
+    display: block; min-height: max(550px,calc(100vh - var(--nav-height,62px))); min-height: max(550px,calc(100svh - var(--nav-height,62px)));
+    background: radial-gradient(ellipse at 80% 76%,#f1eee7 0%,#faf8f4 58%);
+  }
+  .plie-poster__copy { margin: 0 0 0 clamp(22px,6.4vw,74px); max-width: 92%; padding: clamp(24px,5.5svh,62px) 0 0; }
+  .plie-poster__places { font-size: .86rem; margin-bottom: clamp(13px,2.2svh,27px); }
+  .plie-poster__signature { width: clamp(143px,min(36vw,26svh),260px); }
+  .plie-poster__title span { font-size: clamp(1.9rem,5vw,3.1rem); margin-top: 9px; }
+  .plie-poster__courses { margin-top: 6px; font-size: clamp(.96rem,2.5vw,1.1rem); }
+  .plie-poster__action { margin-top: 17px; padding: 9px 19px; min-height: 44px; }
+  .plie-poster__hoop { width: max(120vw,73svh); max-width: 156vw; right: -39vw; top: 74%; }
+  .plie-poster__performer { right: 3.2%; top: 71%; width: min(67vw,48svh); }
+}
+@media (max-width: 520px) and (max-height: 650px) and (orientation: portrait) {
+  .plie-poster { min-height: max(470px,calc(100svh - var(--nav-height,60px))); }
+  .plie-poster__copy { padding-top: 18px; }
+  .plie-poster__places { margin-bottom: 10px; }
+  .plie-poster__signature { width: 127px; }
+  .plie-poster__title span { font-size: 1.7rem; }
+  .plie-poster__action { margin-top: 11px; }
+  .plie-poster__performer { width: min(66vw,43svh); top: 77%; }
+  .plie-poster__hoop { top: 82%; }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .plie-poster { min-height: max(305px,calc(100svh - var(--nav-height,59px))); }
+  .plie-poster__copy { padding-block: 16px; }
+  .plie-poster__places { margin-bottom: 9px; }
+  .plie-poster__signature { width: min(21vw,32svh); }
+  .plie-poster__title span { margin-top: 5px; font-size: clamp(1.45rem,3.7vw,2.2rem); }
+  .plie-poster__courses { margin-top: 5px; }
+  .plie-poster__action { margin-top: 10px; min-height: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .plie-poster *, .plie-poster *::before { animation: none; transition: none; }
+}
+
+/* The two leaves form one spread with a marked passage and a fine central fold. */
+.lesson-notebook {
+  --ln-ink: #302b24;
+  --ln-quiet: #685b4b;
+  --ln-bronze: #897050;
+  padding: clamp(2.4rem, 6.5vw, 6.2rem) var(--rim, 5vw);
+  background: #f0ece5;
+  color: var(--ln-ink);
+  scroll-margin-top: calc(var(--nav-height, 74px) + 12px);
+}
+.ln-book {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: min(100%, 1160px);
+  margin-inline: auto;
+  border-block: 1px solid #d9d0c3;
+  box-shadow: 0 3px 0 -1px #f8f5ef, 0 4px 0 -1px #d8cec0;
+}
+.ln-page {
+  min-width: 0;
+  padding: clamp(1.6rem, 3.8vw, 3.7rem) clamp(1.45rem, 4.15vw, 4.3rem);
+}
+.ln-observation {
+  background: linear-gradient(to right, #fcfaf6 0%, #fcfaf6 92%, #f0ebe3 100%);
+  border-inline-end: 1px solid #d8cebf;
+}
+.ln-coaching {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  background: linear-gradient(to right, #f3eee6, #fcfaf6 5%, #fcfaf6);
+}
+.ln-source {
+  display: flex;
+  align-items: baseline;
+  gap: .85em;
+  margin: 0 0 1.05rem;
+  font-size: .9rem;
+  font-weight: 650;
+  color: var(--ln-quiet);
+  letter-spacing: -.025em;
+}
+.ln-source span { padding-inline-start: .85em; border-inline-start: 1px solid #c7bba8; font-weight: 400; }
+.lesson-notebook h2 {
+  margin: 0;
+  font-size: clamp(1.95rem, 3.6vw, 3.65rem);
+  line-height: 1.23;
+  font-weight: 650;
+  letter-spacing: -.068em;
+}
+.lesson-notebook h3 {
+  margin: 0 0 .47rem;
+  color: var(--ln-quiet);
+  font-family: inherit;
+  font-size: .93rem;
+  font-weight: 650;
+  line-height: 1.45;
+  letter-spacing: -.035em;
+}
+.ln-sketch {
+  display: block;
+  width: min(100%, 282px);
+  height: auto;
+  margin: clamp(.7rem, 1.6vw, 1.3rem) 0 clamp(.9rem, 1.8vw, 1.4rem);
+}
+.ln-flight { stroke: #a68c6c; stroke-width: 1.4; stroke-dasharray: 2 6; stroke-linecap: round; }
+.ln-ball-earlier { stroke: #988265; stroke-width: 1.4; }
+.ln-ball-earlier circle:first-child { opacity: .59; }
+.ln-ball-earlier circle:nth-child(2) { fill: #eae1d4; }
+.ln-ball-now { fill: #9a7b56; }
+.ln-ball-glint { stroke: #e8dac7; stroke-width: 1.25; stroke-linecap: round; }
+.ln-palm { stroke: #655745; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+.ln-text {
+  max-width: 33em;
+  margin: 0;
+  font-size: clamp(1rem, 1.16vw, 1.09rem);
+  color: #4a4238;
+  line-height: 1.76;
+  letter-spacing: -.035em;
+}
+.ln-coaching blockquote {
+  margin: 0;
+  max-width: 18em;
+  font-family: "Nanum Myeongjo", Batang, "바탕", Georgia, serif;
+  font-size: clamp(1.28rem, 1.95vw, 1.85rem);
+  font-weight: 500;
+  line-height: 1.64;
+  letter-spacing: -.048em;
+}
+.ln-coaching em {
+  font-style: normal;
+  text-decoration-line: underline;
+  text-decoration-color: #c8b28c;
+  text-decoration-thickness: 2px;
+  text-underline-offset: .19em;
+}
+.ln-next {
+  margin-top: clamp(1.1rem, 2.2vw, 1.85rem);
+  padding-top: clamp(.9rem, 1.65vw, 1.4rem);
+  border-top: 1px solid #ded5c9;
+  width: 100%;
+}
+.ln-report {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: .65rem 0 -.4rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: .92rem;
+  font-weight: 600;
+  color: #65533d;
+  text-align: start;
+  text-decoration: underline;
+  text-decoration-color: #a99171;
+  text-underline-offset: .28em;
+  cursor: pointer;
+}
+.ln-report:is(:hover, :focus-visible) { color: var(--ln-ink); text-decoration-color: currentColor; }
+@media(max-width: 720px) {
+  .lesson-notebook { padding-block: 2.3rem; }
+  .ln-book { grid-template-columns: 1fr; }
+  .ln-page { padding: 1.65rem clamp(1.15rem, 6vw, 2.35rem); }
+  .ln-observation {
+    border-inline-end: 0;
+    border-bottom: 1px solid #d8cebf;
+    background: linear-gradient(to bottom, #fcfaf6 0%, #fcfaf6 95%, #f4efe7);
+  }
+  .ln-coaching { background: linear-gradient(to bottom, #f3eee6, #fcfaf6 9px); }
+  .ln-source { margin-bottom: .75rem; }
+  .ln-sketch { width: min(100%, 220px); margin: .8rem 0 .9rem; }
+  .ln-next { margin-top: 1.05rem; padding-top: .95rem; }
+}
+button.clubs-replay { border: 0; background: transparent; font-family: inherit; padding: 0; cursor: pointer; }
   </style>
 </head>
 <body id="home">
@@ -335,15 +554,79 @@ h1,h2,p{margin:0}
     <div class="header-inner">
       <a class="brand" href="#home" aria-label="플리에 리듬체조 아카데미 홈"><img src="./assets/home/plie-signature.svg" width="73" height="39" alt=""><span>리듬체조 아카데미</span></a>
       <nav class="primary-nav" id="main-menu" aria-label="주요 메뉴">
-        <a href="./about.html">소개</a><a href="#class-path">수업</a><a href="#method">교육 철학</a><a href="#coaches">강사진</a><a href="#news">소식</a><a href="#branches">지점</a>
+        <a href="./about.html">소개</a><a href="#class-path">수업</a><a href="#routine">기구 연기</a><a href="#method">교육 철학</a><a href="#coaches">강사진</a><a href="#news">소식</a><a href="#branches">지점</a>
       </nav>
       <div class="head-actions"><a class="contact" href="./contact.html">상담 문의</a><button class="nav-toggle" type="button" aria-label="메뉴 열기" aria-controls="main-menu" aria-expanded="false">메뉴</button></div>
     </div>
   </header>
 
   <main>
-    <h1 class="sr-only">강남 · 마곡 플리에 리듬체조 아카데미</h1>
-    <section class="story" aria-label="세 가지 기구로 보는 플리에의 수업과 성장 리포트">
+    <section class="plie-poster" aria-labelledby="plie-poster-title">
+  <div class="plie-poster__composition" aria-hidden="true">
+    <svg class="plie-poster__hoop" viewBox="0 0 1000 1000" fill="none" focusable="false">
+      <defs>
+        <linearGradient id="poster-bronze" x1="86" y1="173" x2="877" y2="845" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#5f4f3d"/><stop offset=".21" stop-color="#8a7357"/>
+          <stop offset=".4" stop-color="#c8ad7f"/><stop offset=".56" stop-color="#8a7357"/>
+          <stop offset=".78" stop-color="#5f4f3d"/><stop offset="1" stop-color="#c8ad7f"/>
+        </linearGradient>
+      </defs>
+      <g transform="rotate(-16 500 500)">
+        <ellipse cx="500" cy="500" rx="456" ry="484" stroke="#5f4f3d" stroke-width="9.5"/>
+        <ellipse cx="500" cy="500" rx="456" ry="484" stroke="url(#poster-bronze)" stroke-width="8"/>
+        <ellipse cx="500" cy="500" rx="458.2" ry="486.2" stroke="#c8ad7f" opacity=".85" stroke-width=".9"/>
+        <ellipse cx="500" cy="500" rx="453.4" ry="481.4" stroke="#5f4f3d" opacity=".8" stroke-width=".8"/>
+        <ellipse cx="500" cy="500" rx="456" ry="484" pathLength="1000" stroke="#faf8f4" stroke-width="1.25"
+          stroke-linecap="round" opacity=".7" stroke-dasharray="104 64 43 231 61 188 137 172"/>
+        <ellipse cx="500" cy="500" rx="456" ry="484" pathLength="1000" stroke="#5f4f3d" stroke-width="9"
+          opacity=".63" stroke-dashoffset="52" stroke-dasharray=".45 1.2 .45 1.2 .45 995.8"/>
+      </g>
+    </svg>
+    <img class="plie-poster__performer" src="./assets/home/poster-ring-leap.svg" width="396" height="270" alt="">
+  </div>
+  <div class="plie-poster__copy">
+    <p class="plie-poster__places">서울 강남 · 마곡</p>
+    <h1 class="plie-poster__title" id="plie-poster-title">
+      <img class="plie-poster__signature" src="./assets/home/plie-signature.svg" width="250" height="133" alt="플리에">
+      <span>리듬체조 아카데미</span>
+    </h1>
+    <p class="plie-poster__courses">유아반부터 선수 준비반까지</p>
+    <a class="plie-poster__action" href="#class-path">수업 둘러보기</a>
+  </div>
+</section>
+<section class="lesson-notebook" id="lesson-note" aria-labelledby="lesson-note-title">
+  <div class="ln-book">
+    <div class="ln-page ln-observation">
+      <p class="ln-source">선생님의 수업 노트 <span>예시 기록</span></p>
+      <h2 id="lesson-note-title">볼을 받는 순간</h2>
+      <svg class="ln-sketch" viewBox="0 0 316 106" fill="none" aria-hidden="true" focusable="false">
+        <path class="ln-flight" d="M20 54C56 3 124 9 164 24S223 55 243 66"/>
+        <g class="ln-ball-earlier">
+          <circle cx="64" cy="22" r="8.6"/>
+          <circle cx="168" cy="26" r="9.7"/>
+        </g>
+        <circle class="ln-ball-now" cx="247" cy="69" r="12"/>
+        <path class="ln-ball-glint" d="M240.3 66.5q1.5-4.1 5.2-4.8"/>
+        <g class="ln-palm">
+          <path d="M289 92c-13-2.2-19.5-2.8-28.7-1-11.1 2.2-17 4.1-28.6.4-7.8-2.4-15-6.1-22.7-11.3-2.8-1.9-.9-4.2 1.8-3.2l16.4 6.2c7.7 2.9 15.8 2.6 22.8.6"/>
+          <path d="M285 80.5c-9.6-1.1-14.9-3.8-19.9-7.2-3.5-2.4-6.1-1.5-5.4 1.4.5 2.2 2.3 4.5 5.1 6.8"/>
+        </g>
+      </svg>
+      <h3>오늘의 관찰</h3>
+      <p class="ln-text">던져 올린 볼을 끝까지 바라봤어요. 볼이 손바닥에 닿는 순간 무릎을 살짝 굽혀, 다시 튀어 오르지 않게 받았어요.</p>
+    </div>
+    <div class="ln-page ln-coaching">
+      <h3>선생님의 한마디</h3>
+      <blockquote>“볼이 손에 닿으면 <em>손과 무릎을 함께</em> 조금만 더 내려 볼까?”</blockquote>
+      <div class="ln-next">
+        <h3>다음 수업에서는</h3>
+        <p class="ln-text">볼을 받은 뒤 음악에 맞춰 한 걸음을 이어 봐요. 볼을 안은 두 손이 다음 발걸음까지 부드럽게 따라가는지 함께 살펴볼 거예요.</p>
+      </div>
+      <button class="ln-report" type="button" data-lesson-report aria-haspopup="dialog">보호자 성장 리포트 예시 보기</button>
+    </div>
+  </div>
+</section>
+    <section class="story" id="routine" aria-label="네 가지 기구로 보는 플리에의 수업과 성장 리포트">
       <div class="stage">
         <div class="stage-inner">
           <div class="composition">
@@ -368,17 +651,30 @@ h1,h2,p{margin:0}
                 <text x="18" y="61" font-weight="700" font-size="24" fill="#171511">월간 성장 리포트</text>
                 <rect x="17" y="77" width="266" height="156" rx="7" fill="#f1eee7"/>
                 <text x="18" y="259" fill="#6e5840" font-weight="700" font-size="13">이달의 동작</text>
-                <text x="18" y="280" fill="#302b25" font-size="17">후프 · 볼 · 리본</text>
+                <text x="18" y="280" fill="#302b25" font-size="17">후프 · 볼 · 리본 · 곤봉</text>
                 <path d="M18 293 H282" stroke="#d9d1c4"/>
                 <text x="18" y="314" fill="#6e5840" font-weight="700" font-size="13">다음 연습</text>
                 <text x="18" y="334" fill="#302b25" font-size="15">볼을 받고 다음 박자로 이어가기</text>
               </g>
               <g id="stage-signature" aria-hidden="true" opacity=".19" transform="translate(26 53) scale(2.32)"><image href="./assets/home/plie-signature.svg" width="250" height="133"/></g>
-              <g id="figure-placement"><g id="performer">
+              <g id="figure-placement"><g id="stage-lens"><g id="performer">
                 <g data-panel="floor"><path d="M80 409 H551" stroke="#5f4f3d" opacity=".17"/></g>
                 <ellipse data-shape="shadow" cx="228" cy="408" rx="80" ry="2.8" fill="#72695f" opacity=".22"/>
 
   <defs>
+    <linearGradient id="routine-club-lacquer" x1="0" y1="0" x2=".16" y2="1">
+      <stop stop-color="#b18c57"/><stop offset=".48" stop-color="#967347"/><stop offset="1" stop-color="#715539"/>
+    </linearGradient>
+    <!-- Grip at (0,0), clubhead towards +x; a free toss rotates about (37,0). -->
+    <g id="routine-club">
+      <path d="M-5.8-2.2 C2.6-2 13-1.55 25-1.8 L31-2.15 C36-2.45 39-4.65 43-5.9 C48-7.6 53-7.25 56-5.1 C60-2.45 60 2.45 56 5.1 C53 7.25 48 7.6 43 5.9 C39 4.65 36 2.45 31 2.15 L25 1.8 C13 1.55 2.6 2 -5.8 2.2Z" fill="url(#routine-club-lacquer)" stroke="#675039" stroke-width=".72" stroke-linejoin="round"/>
+      <path d="M-4.8-1.85 L12-1.5 L12 1.5 L-4.8 1.85Z" fill="#6e5945"/>
+      <path d="M38-3.65 Q40-4.7 41.8-5.3 L41.8 5.3 Q40 4.7 38 3.65Z" fill="#624e39"/>
+      <path d="M43-5.75 L44.8-6.35 L44.8 6.35 L43 5.75Z" fill="#d2ba89"/>
+      <path d="M47.8-4.4 Q51.8-5.3 54.6-3.55" fill="none" stroke="#d9bd84" stroke-width="1.18" stroke-linecap="round"/>
+      <ellipse cx="-5.3" cy="0" rx="3.5" ry="3.7" fill="#504332"/>
+      <path d="M-7-1.55 Q-6.4-2.6-5.05-2.55" fill="none" stroke="#c1a67d" stroke-width=".75" stroke-linecap="round"/>
+    </g>
     <linearGradient id="routine-hoop-alloy" x1="0.13" y1="0.16" x2="0.86" y2="0.9" gradientUnits="objectBoundingBox">
       <stop stop-color="#93784e"/><stop offset=".33" stop-color="#655039"/>
       <stop offset=".66" stop-color="#9e7c4d"/><stop offset="1" stop-color="#745c40"/>
@@ -407,6 +703,10 @@ h1,h2,p{margin:0}
     <path data-gear-part="handle" stroke="#a86f52" stroke-width="3.2" stroke-linecap="round" fill="none"/>
     <circle data-gear-part="swivel" r="1.6" fill="#705a3d"/>
   </g>
+  <g data-apparatus="clubs" display="none" opacity="0" aria-hidden="true">
+    <use data-gear-part="held-club" href="#routine-club"/>
+    <use data-gear-part="toss-club" href="#routine-club"/>
+  </g>
                 <path data-shape="farLeg" fill="#786b59" d="M211.5,290.2 L211.6,291.3 L211.8,292.9 L212,294.8 L212.2,297.1 L212.5,299.5 L212.7,302.1 L212.9,304.6 L213.1,307 L213.3,309.2 L214,311.7 L214.7,314.8 L215.4,318.4 L216.1,322.4 L216.9,326.4 L217.6,330.3 L218.3,334 L219,337.1 L219.6,339.7 L220,342.1 L220.5,344.6 L221.1,346.9 L221.6,349.1 L222,351.1 L222.4,352.8 L222.6,354 L222.7,354.6 L223,354.3 L223,354 L222.3,354.3 L220.9,355 L219.1,355.8 L217,356.6 L214.7,357.5 L212.4,358.5 L210,359.5 L207.8,360.5 L206,362.1 L203.8,364 L201.2,366 L198.5,368.2 L195.6,370.5 L192.9,372.7 L190.3,374.7 L188.2,376.6 L186.5,378.1 L184.9,379.2 L183,380.4 L180.9,381.7 L178.8,383 L176.7,384.4 L174.8,385.7 L173.1,387 L171.7,388.3 L170.4,390.2 L170.1,393.1 L171,395.2 L172.2,396.5 L173.5,397.7 L174.8,398.7 L176,399.6 L177.2,400.4 L178,401 L178.4,401.4 L179,401.8 L179.8,402.3 L180.7,402.8 L181.5,403.3 L182.4,403.9 L183.2,404.4 L184,404.9 L184.6,405.2 L185.2,405.5 L185.7,405.7 L186.3,405.8 L186.8,406 L187.4,406.2 L187.9,406.3 L188.4,406.4 L188.9,406.5 L189.3,406.5 L189.6,406.5 L190.4,405.5 L190.4,405.2 L190.3,404.8 L190.2,404.4 L190,403.9 L189.8,403.4 L189.6,402.9 L189.3,402.3 L189.1,401.8 L188.8,401.3 L188.5,400.8 L188,400.2 L187.5,399.5 L186.8,398.8 L186.2,398 L185.5,397.2 L184.9,396.4 L184.3,395.7 L183.6,395 L182.6,394.3 L181.4,393.6 L180.1,393 L178.9,392.3 L177.8,391.7 L176.9,391.2 L176.5,390.9 L176.6,391.5 L176.4,393 L176.4,393.3 L177.3,392.8 L178.7,392 L180.6,391.1 L182.7,390.1 L184.9,389 L187.2,388 L189.3,386.9 L191.3,386 L193.4,385.1 L196.1,384 L199,382.7 L202.2,381.2 L205.5,379.7 L208.7,378.2 L211.7,376.8 L214.4,375.7 L216.4,374.9 L217.9,373.8 L219.6,372.7 L221.7,371.4 L223.9,370.1 L226.2,368.6 L228.4,367.1 L230.6,365.4 L232.6,363.3 L234.4,360.6 L235.7,357.6 L236.3,354.8 L236.5,352.2 L236.5,349.6 L236.3,347.1 L236.2,344.7 L236,342.4 L236,340.4 L236,338.6 L236.4,336.2 L236.8,333.1 L237.2,329.4 L237.5,325.4 L237.8,321.3 L238.2,317.3 L238.5,313.6 L238.9,310.4 L239.3,307.9 L239.3,305.7 L239.3,303.3 L239.2,300.7 L239.2,298.2 L239.2,295.7 L239.2,293.5 L239.2,291.5 L239.2,289.9 L239.3,288.9 Z"/>
                 <path data-shape="farArm" fill="#786b59" d="M251,222.7 L250.6,223.2 L250.1,223.9 L249.3,224.8 L248.4,225.7 L247.4,226.8 L246.4,227.9 L245.3,229.1 L244.1,230.3 L243,231.5 L241.6,233 L239.8,235 L237.6,237.4 L235.1,239.9 L232.7,242.5 L230.2,244.9 L228.1,247.1 L226.3,248.9 L225.2,250.1 L224.4,250.5 L223.7,250.7 L223.1,250.9 L222.4,251 L221.6,251.1 L220.6,251.2 L219.3,251.3 L217.9,251.5 L216.3,251.9 L214.6,252.7 L212.4,253.7 L209.7,254.8 L206.8,255.9 L203.7,257.1 L200.8,258.3 L198.2,259.4 L196,260.4 L194.5,261.2 L193.2,261.6 L192,262 L191,262.3 L190.1,262.7 L189.3,263 L188.6,263.3 L188,263.5 L187.5,263.7 L187.1,263.8 L186.7,264.1 L186.3,264.5 L185.9,264.9 L185.5,265.3 L185.1,265.7 L184.8,266 L184.5,266.4 L184.2,266.7 L184,267 L183.8,267.3 L183.6,267.5 L183.3,267.8 L183.1,268.1 L182.9,268.4 L182.7,268.6 L182.6,268.9 L182.5,269.1 L182.4,269.3 L183,270.5 L183.2,270.6 L183.4,270.6 L183.7,270.7 L184,270.7 L184.4,270.7 L184.7,270.7 L185.1,270.8 L185.4,270.8 L185.7,270.8 L186.1,270.8 L186.5,270.8 L187,270.8 L187.5,270.7 L188,270.7 L188.6,270.6 L189.2,270.6 L189.7,270.5 L190.3,270.4 L190.8,270.1 L191.3,269.7 L191.8,269.3 L192.4,268.9 L193,268.5 L193.7,268.1 L194.4,267.6 L195.3,267.2 L196.3,266.7 L198,266.5 L200.3,266.1 L203,265.5 L206.1,264.9 L209.3,264.2 L212.3,263.6 L215.2,263 L217.6,262.6 L219.3,262.3 L220.4,262 L221.3,261.7 L222.3,261.5 L223.4,261.2 L224.6,260.9 L226,260.5 L227.5,259.9 L229.1,259 L230.6,258 L232.6,256.8 L234.9,255.3 L237.6,253.4 L240.4,251.2 L243.3,249 L246.1,246.8 L248.6,244.9 L250.8,243.3 L252.4,242.2 L253.7,241.3 L255,240.3 L256.3,239.4 L257.6,238.5 L258.8,237.7 L259.9,236.9 L260.8,236.3 L261.6,235.8 L262.2,235.5 Z"/>
                 <path data-shape="nearLeg" fill="#30271f" d="M216.4,298.7 L217.1,299.5 L218.1,300.8 L219.2,302.4 L220.6,304.2 L222,306.2 L223.5,308.3 L225,310.3 L226.4,312.3 L227.7,314.1 L229.5,315.8 L231.7,318.2 L234.2,320.9 L236.9,323.9 L239.5,327 L242.2,330 L244.7,332.8 L246.8,335.1 L248.7,337 L250.3,338.9 L252.1,340.8 L253.8,342.6 L255.4,344.2 L256.8,345.7 L258,347 L258.7,347.8 L259,348.1 L259.2,347.2 L259.1,346.6 L258.6,347 L257.6,348 L256.2,349.4 L254.5,350.9 L252.7,352.6 L250.8,354.3 L248.9,356.1 L247.2,357.9 L246,360.1 L244.6,362.6 L243,365.4 L241.2,368.5 L239.3,371.6 L237.6,374.6 L235.9,377.4 L234.5,379.9 L233.5,381.9 L232.4,383.6 L231.1,385.4 L229.6,387.3 L228.1,389.3 L226.6,391.3 L225.3,393.2 L224.2,395 L223.3,396.8 L222.8,399 L223.6,401.9 L225.3,403.4 L226.9,404.2 L228.5,404.8 L230.1,405.2 L231.6,405.5 L233,405.8 L234,406.1 L234.6,406.3 L235.2,406.4 L236.2,406.5 L237.2,406.7 L238.2,406.9 L239.2,407 L240.1,407.2 L241,407.3 L241.8,407.4 L242.4,407.4 L242.9,407.4 L243.5,407.3 L244.1,407.2 L244.7,407.2 L245.2,407.1 L245.7,407 L246.1,406.9 L246.5,406.8 L246.8,406.6 L247.2,405.4 L247.1,405.1 L246.8,404.8 L246.6,404.4 L246.2,404.1 L245.8,403.7 L245.4,403.3 L244.9,402.9 L244.5,402.5 L244.1,402.1 L243.6,401.8 L242.9,401.4 L242.1,401 L241.3,400.6 L240.4,400.1 L239.4,399.7 L238.5,399.2 L237.7,398.8 L236.8,398.3 L235.6,398.1 L234.2,398 L232.8,397.9 L231.4,397.7 L230.1,397.6 L229.1,397.4 L228.7,397.4 L229,397.8 L229.4,399.4 L229.5,399.8 L230.1,399 L231.2,397.8 L232.6,396.2 L234.2,394.5 L236,392.7 L237.7,390.9 L239.3,389.2 L240.8,387.6 L242.5,386 L244.6,384.1 L246.9,381.7 L249.3,379.2 L251.8,376.6 L254.3,374.1 L256.6,371.8 L258.7,369.8 L260.4,368.3 L261.3,366.8 L262.6,365.1 L264.1,363.2 L265.7,361.1 L267.4,358.9 L268.9,356.6 L270.4,354.2 L271.5,351.5 L272.1,348 L271.9,344.5 L271,341.6 L269.8,339.2 L268.4,337 L267,334.9 L265.6,332.9 L264.2,331 L263.1,329.3 L262.2,327.7 L261.4,325.5 L260.1,322.5 L258.5,319.2 L256.8,315.6 L255,311.9 L253.2,308.3 L251.6,305 L250.3,302 L249.4,299.7 L248.2,297.8 L247,295.7 L245.6,293.5 L244.3,291.4 L243,289.3 L241.9,287.3 L240.9,285.6 L240.1,284.3 L239.6,283.3 Z"/>
@@ -418,6 +718,29 @@ h1,h2,p{margin:0}
                   <circle cx="-13" cy="-11" r="6.4"/>
                 </g>
               </g></g>
+<g id="overhead-shot" display="none" aria-hidden="true">
+  <rect width="640" height="468" fill="#f1eee7"/>
+  <g transform="rotate(-16 320 234)" fill="none">
+    <path d="M-90 62H580V520" stroke="#cabca9" stroke-width="1.25"/>
+    <path d="M-90 68H574V520" stroke="#dbd2c4" stroke-width=".8"/>
+  </g>
+  <g id="overhead-body">
+    <ellipse cx="297" cy="312" rx="31" ry="57" transform="rotate(27 297 312)" fill="#594939" opacity=".11"/>
+    <path d="M293 293Q282 317 264 332Q250 343 234 367Q230 374 236 372Q257 354 273 348Q297 335 308 313L310 296Z" fill="#786b59"/>
+    <path d="M308 288Q321 292 323 314Q320 335 325 350Q329 368 326 384Q324 393 321 386Q315 376 315 363Q309 341 303 325Q298 312 299 302Z" fill="#392d24"/>
+    <path d="M260 251Q267 241 282 242Q295 233 317 236Q330 238 335 248Q340 256 329 262Q317 273 316 292Q318 303 307 307Q294 311 282 301Q280 291 282 281Q279 269 266 263Q256 259 260 251Z" fill="#3e3025"/>
+    <path d="M272 249Q292 254 312 276M276 246Q295 250 315 269" fill="none" stroke="#bda17a" stroke-width="2" stroke-linecap="round"/>
+    <use href="#routine-club" transform="translate(205 195) rotate(-132) scale(1.04)" />
+    <path d="M269 247Q277 250 271 259Q264 263 250 249L229 229Q216 217 207 204Q202 200 200 195Q200 189 204 190Q208 190 212 199Q230 214 238 222L262 241Z" fill="#786b59"/>
+    <path data-aerial="reach" fill="#46372a"/>
+    <path d="M282 244Q277 227 289 216Q301 205 315 211Q326 216 325 229Q324 241 313 250Q302 259 292 255Z" fill="#30271f"/>
+    <ellipse cx="286" cy="246" rx="11" ry="10" transform="rotate(-25 286 246)" fill="#2c241e"/>
+    <path d="M281 242Q286 235 293 237" fill="none" stroke="#b69b78" stroke-width="1.8" stroke-linecap="round"/>
+  </g>
+  <use data-aerial="shadow" href="#routine-club" opacity=".105"/>
+  <use data-aerial="flight" href="#routine-club"/>
+</g>
+              </g>
             </svg>
             <div class="copy">
               <div class="caption" aria-hidden="false" data-start="0" data-poster="0.05">
@@ -426,17 +749,17 @@ h1,h2,p{margin:0}
                 <p class="lesson">유아반부터 선수 준비반까지, 플리에는 아이의 성장 속도에 맞춰 수업해요. 첫 수업에서는 놀이를 통해 음악의 박자를 느끼고 몸의 균형을 익혀요.</p>
                 <a class="story-jump" href="#class-path">반별 수업 보기</a>
               </div>
-              <div class="caption" aria-hidden="true" data-start="0.24" data-poster="0.38">
+              <div class="caption" aria-hidden="true" data-start="0.179" data-poster="0.28">
                 <p class="term">기본기 · 초급반</p>
                 <h2><span><b>기구를 다루며</b></span> <span><b>자세를 배워요</b></span></h2>
                 <p class="lesson">볼을 다시 받을 때도 선생님은 아이의 손과 발을 함께 살펴요. 공이 손에 닿는 순간 무릎을 부드럽게 굽히고, 중심을 잡은 채 다음 동작으로 이어가는 연습을 해요.</p>
                 <a class="story-jump" href="#method">플리에 교육 철학</a>
               </div>
-              <div class="caption" aria-hidden="true" data-start="0.494" data-poster="0.625">
+              <div class="caption" aria-hidden="true" data-start="0.368" data-poster="0.465">
                 <p class="term">작품 수업 · 중급반과 대회반</p>
                 <h2><span><b>배운 동작이</b></span> <span><b>한 작품이 돼요</b></span></h2>
-                <p class="lesson">중급반에서는 따로 익힌 점프와 턴에 기구 동작을 연결해요. 대회반에서는 음악의 흐름에 맞춰 동작의 강약을 조절하고, 무대에서 한 작품을 끝까지 연기하는 연습을 해요.</p>
-                <a class="story-jump" href="#coaches">지도 선생님 보기</a>
+                <p class="lesson">중급반에서는 점프와 턴에 기구 동작을 연결해요. 대회반에서는 한 손에 곤봉을 두고 다른 곤봉을 던져 받는 순간까지 음악의 박자에 맞춰 한 작품으로 완성해요.</p>
+                <button type="button" class="story-jump clubs-replay" hidden>곤봉 던져 받기 재생</button>
               </div>
               <div class="caption" aria-hidden="true" data-start="0.705" data-poster="1">
                 <p class="term">보호자에게 도착한 성장 리포트</p>
@@ -469,6 +792,7 @@ h1,h2,p{margin:0}
           <a href="#hoop" aria-label="후프 연기 다시 보기"><img src="./assets/home/study-hoop.svg" width="100" height="70" alt="" loading="lazy"><span>후프</span></a>
           <a href="#ball" aria-label="볼 연기 다시 보기"><img src="./assets/home/study-ball.svg" width="100" height="70" alt="" loading="lazy"><span>볼</span></a>
           <a href="#ribbon" aria-label="리본 연기 다시 보기"><img src="./assets/home/study-ribbon.svg" width="100" height="70" alt="" loading="lazy"><span>리본</span></a>
+          <a href="#clubs" aria-label="곤봉 연기 다시 보기"><img src="./assets/home/study-clubs.svg" width="100" height="70" alt="" loading="lazy"><span>곤봉</span></a>
         </div></figure>
       </div>
       <ul class="ah-courses">
@@ -549,19 +873,20 @@ h1,h2,p{margin:0}
     <div class="report-page">
       <div class="report-head"><span>플리에 리듬체조 아카데미 · 예시</span><button type="button" data-close>닫기</button></div>
       <h2 id="report-title">월간 성장 리포트</h2>
-      <svg class="record-art" viewBox="0 0 640 438" role="img" aria-label="후프 굴리기, 볼 던져 받기, 리본 연습을 이어 보는 그림"><use href="#performer"/></svg>
-      <div class="record-controls"><span>이달의 연습 · 후프, 볼, 리본</span><button type="button" data-replay>동작 다시 보기</button></div>
+      <svg class="record-art" viewBox="0 0 640 438" role="img" aria-label="후프 굴리기, 볼 던져 받기, 리본 나선, 곤봉 한 바퀴 던져 받기를 이어 보는 그림"><use href="#performer"/></svg>
+      <div class="record-controls"><span>이달의 연습 · 후프, 볼, 리본, 곤봉</span><button type="button" data-replay>동작 다시 보기</button></div>
       <h3>선생님 코멘트</h3>
       <p>구르는 후프를 따라 발을 옮기는 박자가 한결 고르게 맞았어요. 볼을 받을 때는 시선이 공을 끝까지 따라갔고, 손에 닿을 때 무릎을 부드럽게 굽혔어요.</p>
       <h3>다음 수업에서는</h3>
-      <p>볼을 받은 다음 박자에 한 걸음을 더 이어 볼 거예요. 리본은 팔을 천천히 낮추면서도 손목의 리듬이 이어지는지 함께 살펴볼게요.</p>
+      <p>볼을 받은 다음 박자에 한 걸음을 더 이어 볼 거예요. 곤봉은 던진 손잡이가 다시 손바닥에 닿을 때까지 시선을 유지하는 연습을 할 거예요.</p>
       <div class="original-reports"><span>기존 리포트 양식</span><a href="./assets/reports/sample-report-1.png" target="_blank" rel="noopener">체력 평가 예시</a><a href="./assets/reports/sample-report-2.png" target="_blank" rel="noopener">이달의 동작 예시</a></div>
     </div>
   </dialog>
   <script>
 // Normalized performance time. Each foot key is the contact point at the toe.
 // The operating hand is keyed in stage space so the prop can share its grip.
-const choreography = [
+const clubsStart = .745, clubRelease = .838, clubCatch = .925, clubMassOffset = 37;
+const openingPoses = [
   // t, hip, torso pitch, gaze, off-arm angles, grip, free toe, supporting toe, baton angle
   [0,    [228,291], 29, 19, [139,163], [293,264], [190,406, 41], [247,406, 18],  10],
   [.045, [233,300], 31, 23, [145,172], [304,259], [190,406, 51], [247,406, 14],  10],
@@ -571,7 +896,6 @@ const choreography = [
   [.254, [278,257], 17,-12, [181,199], [339,150], [124,230,186], [281,406, 68], -55],
   [.289, [277,269], 15, -4, [175,190], [343,171], [161,286,160], [281,406, 51], -37],
   [.34,  [270,282], 13, 12, [ 65, 41], [322,224], [239,402, 65], [281,406, 22], -14],
-
   // The scoop, rising toss, open jump and shoulder-height catch use a single hand.
   [.382, [269,293], 21, 18, [ 67, 27], [324,252], [241,406, 40], [281,406, 15],   3],
   [.412, [275,274], 10, -6, [ 37,-14], [337,217], [242,406, 61], [281,406, 32], -22],
@@ -594,6 +918,22 @@ const choreography = [
   [.915, [355,288], 15, 12, [137,160], [424,241], [252,342,140], [371,406,24],  21],
   [.954, [358,273],  3, -5, [164,179], [406,169], [316,406, 49], [371,406,29], -34],
   [1,    [362,262], -6,-14, [155,179], [359,122], [335,406, 62], [371,406,55], -67]
+];
+const choreography = [
+  ...openingPoses.map(([time,...key])=>[time*clubsStart,...key]),
+  // Two clubs: both heads dip, the right-hand club leaves on the upswing,
+  // the spare stays in the left hand through the balance, catch and salute.
+  [.772, [365,274],  6,  4, [142,166], [407,196], [336,406,45], [381,406,33], 0],
+  [.794, [371,288], 14, 12, [132,155], [435,238], [338,406,42], [384,406,18], 0],
+  [.814, [374,274],  8, -5, [146,168], [431,216], [338,406,67], [384,406,36], 0],
+  [.838, [374,258],  1,-21, [163,176], [410,183], [327,380,103], [384,406,63], 0],
+  [.858, [378,255], -2,-25, [163,184], [411,150], [329,332,115], [389,406,70], 0],
+  [.880, [383,254], -4,-27, [168,188], [405,142], [351,310,80],  [391,406,72], 0],
+  [.903, [385,260],  0,-21, [155,181], [412,152], [314,329,138], [395,406,63], 0],
+  [.925, [389,268],  5,-14, [146,174], [415,167], [306,347,143], [399,406,44], 0],
+  [.942, [392,289], 13, 10, [140,165], [440,221], [333,393,119], [399,406,21], 0],
+  [.970, [394,275],  3, -5, [166,191], [441,174], [350,406,57],  [403,406,36], 0],
+  [1,    [392,261], -3,-12, [160,186], [407,122], [355,406,64],  [403,406,63], 0]
 ].map(([time, hip, tilt, gaze, freeArm, target, freeToe, supportToe, wandAngle]) =>
   ({ time, hip, tilt, gaze, freeArm, target, freeToe, supportToe, wandAngle }));
 const mix = (a, b, t) => a + (b - a) * t;
@@ -716,7 +1056,8 @@ function armToGrip(shoulder, target) {
   return [shoulder,elbow,wrist,fingers];
 }
 
-function wristAccent(time) {
+function wristAccent(routineTime) {
+  const time = Math.min(1,routineTime/clubsStart);
   const rise = Math.min(1,Math.max(0,(time-.70)/.034));
   const fall = Math.min(1,Math.max(0,(1-time)/.050));
   const weight = rise*rise*(3-2*rise)*fall*fall*(3-2*fall);
@@ -753,7 +1094,7 @@ function shapes(time) {
   const bandGuide = offset(blend(ribs,waist,.60),2,tilt);
   const height = Math.max(0,406-Math.max(freeToe[1],supportToe[1]));
   return {
-    farArm: armShape(back,false), nearArm: armShape(front,true),
+    farArm: armShape(back,time >= clubsStart), nearArm: armShape(front,time <= clubRelease || time >= clubCatch),
     farLeg: legShape(legJoints(offset(hip,3,tilt+180),freeToe)), nearLeg: legShape(legJoints(hip,supportToe)),
     torso: limb([offset(hip,-8,tilt-90),hip,waist,ribs,shoulder,neck,head],[5,14.8,10.8,15.2,12.6,4.9,5.3]),
     seam: 'M'+pointText(bandStart)+' Q'+pointText(bandGuide)+' '+pointText(bandEnd),
@@ -790,7 +1131,7 @@ function hoopAt(time,grip) {
   const edgeTurn = equipmentSmooth(.302,.339,time);
   const projection = (.86 - .18*lift) * (1 - .63*edgeTurn);
   const tilt = equipmentDeg(-14*lift + 8*edgeTurn);
-  const pickupHand = time <= pickup ? grip : routineGripAt(pickup);
+  const pickupHand = time <= pickup ? grip : routineGripAt(pickup*clubsStart);
   const angle = equipmentMix(hoopContactAngle(pickupHand[1]),equipmentDeg(-142),lift);
   const rx = hoopRadius * projection * Math.cos(angle), ry = hoopRadius * Math.sin(angle);
   const cx = grip[0] - rx*Math.cos(tilt) + ry*Math.sin(tilt);
@@ -808,7 +1149,7 @@ function ballAt(time,grip) {
   const release = .43, catchTime = .62;
   const held = hand => [hand[0]+1.5,hand[1]-12.5];
   if (time <= release || time >= catchTime) return held(grip);
-  const from = held(routineGripAt(release)), to = held(routineGripAt(catchTime));
+  const from = held(routineGripAt(release*clubsStart)), to = held(routineGripAt(catchTime*clubsStart));
   const t = (time-release)/(catchTime-release);
   const rise = Math.max(12,Math.min(112,(from[1]+to[1])/2-39));
   return [equipmentMix(from[0],to[0],t), equipmentMix(from[1],to[1],t) - 4*rise*t*(1-t)];
@@ -841,7 +1182,7 @@ function ribbonAt(time,pose) {
   const [firstDirection, lastDirection, length, waveHeight] = ribbonPhrase(time);
   const rootAngle = equipmentDeg(firstDirection), tailAngle = equipmentDeg(lastDirection);
   const rootDir = [Math.cos(rootAngle),Math.sin(rootAngle)], tailDir = [Math.cos(tailAngle),Math.sin(tailAngle)];
-  const pastGrips = Array.from({length:6},(_,i) => i===0 ? pose.grip : routineGripAt(Math.max(.70,time-i*.011)));
+  const pastGrips = Array.from({length:6},(_,i) => i===0 ? pose.grip : routineGripAt(Math.max(.70,time-i*.011)*clubsStart));
   const samples = [], edges = [], visibleFaces = [];
   const steps = 108;
   for (let i=0; i<=steps; i++) {
@@ -901,12 +1242,44 @@ function ribbonAt(time,pose) {
   };
 }
 
-function apparatusAt(time,pose) {
+
+// Angles are measured from each hand towards the heavy clubhead. Negative
+// rotation follows the throwing wrist through a single counterclockwise turn.
+const clubAngles = [
+  [.745,-109,197], [.772,4,167], [.794,71,125], [.814,30,144],
+  [clubRelease,-54,184], [.880,-228,204], [clubCatch,-414,164],
+  [.942,-442,141], [.970,-388,176], [1,-419,217]
+].map(([time,toss,spare])=>({time,toss,spare}));
+function clubsAt(time,pose) {
+  const part = segment(clubAngles,time);
+  const heldGrip = pose.freeHand, heldAngle = channel(part,'spare');
+  let tossAngle, tossGrip, tossCenter;
+  if (time > clubRelease && time < clubCatch) {
+    // The heavy end carries the mass centre forward of the knuckles. Launch
+    // and landing centres are derived from the actual grip at both contacts.
+    const start = offset(routineGripAt(clubRelease),clubMassOffset,-54);
+    const end = offset(routineGripAt(clubCatch),clubMassOffset,-414);
+    const t = (time-clubRelease)/(clubCatch-clubRelease);
+    tossCenter = [mix(start[0],end[0],t),mix(start[1],end[1],t)-4*83*t*(1-t)];
+    tossAngle = -54 - 360*t;
+    tossGrip = offset(tossCenter,-clubMassOffset,tossAngle);
+  } else {
+    tossAngle = channel(part,'toss');
+    tossGrip = pose.grip;
+    tossCenter = offset(tossGrip,clubMassOffset,tossAngle);
+  }
+  return { heldGrip, heldAngle, tossGrip, tossAngle, tossCenter };
+}
+
+function apparatusAt(routineTime,pose) {
+  const time = Math.min(1,routineTime/clubsStart);
   const hoopAlpha = 1-equipmentSmooth(.321,.34,time);
   const ballAlpha = equipmentSmooth(.337,.35,time)*(1-equipmentSmooth(.685,.70,time));
-  const ribbonAlpha = equipmentSmooth(.697,.712,time);
+  const ribbonAlpha = equipmentSmooth(.697,.712,time)*(1-equipmentSmooth(.736,.751,routineTime));
+  const clubsAlpha = equipmentSmooth(.744,.758,routineTime);
   return {
-    hoopAlpha, ballAlpha, ribbonAlpha,
+    hoopAlpha, ballAlpha, ribbonAlpha, clubsAlpha,
+    clubs: clubsAlpha>0 ? clubsAt(routineTime,pose) : null,
     hoop: hoopAlpha>0 ? hoopAt(time,pose.grip) : null,
     ball: ballAlpha>0 ? ballAt(time,pose.grip) : null,
     ribbon: ribbonAlpha>0 ? ribbonAt(time,pose) : null
@@ -923,7 +1296,7 @@ function renderApparatus(root,time,pose) {
     equipmentViews.set(root,nodes);
   }
   const state = apparatusAt(time,pose);
-  for (const name of ['hoop','ball','ribbon']) {
+  for (const name of ['hoop','ball','ribbon','clubs']) {
     const alpha = state[name+'Alpha'];
     nodes[name].setAttribute('display',alpha>0 ? 'inline' : 'none');
     nodes[name].setAttribute('opacity',alpha.toFixed(3));
@@ -933,6 +1306,12 @@ function renderApparatus(root,time,pose) {
     nodes.tape.setAttribute('transform',state.hoop.tape);
   }
   if (state.ball) nodes.ball.setAttribute('transform','translate('+equipmentPoint(state.ball)+')');
+  if (state.clubs) {
+    const clubs = state.clubs;
+    for (const [node,grip,angle] of [[nodes['toss-club'],clubs.tossGrip,clubs.tossAngle],[nodes['held-club'],clubs.heldGrip,clubs.heldAngle]]) {
+      node.setAttribute('transform','translate('+equipmentPoint(grip)+') rotate('+equipmentRound(angle)+')');
+    }
+  }
   if (state.ribbon) {
     for (const name of ['back','face','hem']) nodes['silk-'+name].setAttribute('d',state.ribbon[name]);
     nodes.stick.setAttribute('d',state.ribbon.stick);
@@ -984,6 +1363,7 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const performer = document.getElementById('performer');
 const nodes = Object.fromEntries([...document.querySelectorAll('[data-shape]')].map(node => [node.dataset.shape, node]));
 const routineDescription = [
+  ...[
   [0, '무릎을 굽히고 후프를 마루에 세우는 자세'],
   [.045, '테두리에 손을 얹고 구르는 후프를 따라가는 자세'],
   [.165, '후프를 들어 올리며 한 발로 균형을 잡는 자세'],
@@ -993,7 +1373,13 @@ const routineDescription = [
   [.59, '착지하며 볼을 받고 팔과 무릎을 함께 낮추는 자세'],
   [.70, '리본 막대를 옆으로 뻗으며 팔을 올리는 자세'],
   [.77, '손목을 돌리고 팔의 높이를 바꾸며 리본을 보내는 자세'],
-  [.95, '리본을 들어 올려 연기를 마치는 자세']
+  [.95, '리본 끝을 들어 큰 호로 마무리하는 자세']
+  ].map(([time,description])=>[time*clubsStart,description]),
+  [clubsStart, '양손에 한 개씩 곤봉을 쥐고 준비하는 자세'],
+  [.794, '팔과 무릎을 낮추며 곤봉을 던질 준비를 하는 자세'],
+  [clubRelease, '한 손에는 곤봉을 들고 다른 곤봉을 한 바퀴 던지는 자세'],
+  [clubCatch, '회전해 돌아온 곤봉 손잡이를 잡고 무릎을 굽히는 자세'],
+  [.97, '양손의 곤봉을 벌리며 인사하는 마무리 자세']
 ];
 const phone = document.querySelector('[data-panel="phone"]');
 const sheet = document.querySelector('[data-panel="sheet"]');
@@ -1003,15 +1389,23 @@ const signature = document.getElementById('stage-signature');
 const floor = document.querySelector('[data-panel="floor"]');
 const dialog = document.querySelector('.report-dialog');
 const openReport = document.querySelector('.open-report');
-const reducedPosters = [.09, .53, .886, 1];
+const reducedPosters = [.09*clubsStart,.53*clubsStart,.886*clubsStart,.88,1];
+function stillRoutinePose(t) {
+  if (t < .34*clubsStart) return reducedPosters[0];
+  if (t < .70*clubsStart) return reducedPosters[1];
+  if (t < clubsStart) return reducedPosters[2];
+  return t < .975 ? reducedPosters[3] : 1;
+}
 const performanceEnd = .705;
 const clipDuration = 5200;
 // Keep the toss readable at the faster tempo. Times are milliseconds from play.
 const playbackCues = [
-  [0, 0], [1200, .075], [2850, .213], [3200, .24],
-  [4200, .292], [4420, .43 * performanceEnd], [5310, .62 * performanceEnd],
-  [5800, .476], [6090, .494], [8400, .655], [9280, performanceEnd],
-  [10260, .835], [11650, .97], [12000, 1]
+  [0,0], [2100,.34*clubsStart*performanceEnd],
+  [2850,.43*clubsStart*performanceEnd], [3970,.62*clubsStart*performanceEnd],
+  [4450,.70*clubsStart*performanceEnd], [5600,.886*clubsStart*performanceEnd],
+  [6670,clubsStart*performanceEnd], [7780,clubRelease*performanceEnd],
+  [8830,clubCatch*performanceEnd], [9680,performanceEnd],
+  [10650,.835], [11750,.97], [12000,1]
 ];
 const duration = playbackCues[playbackCues.length - 1][0];
 function mapPlayback(value, from, to) {
@@ -1039,6 +1433,8 @@ let previousPose = -1;
 let progress = 0;
 let playing = false;
 let playbackStart = 0;
+let playbackLimit = 1;
+let clubsStill = null;
 let frame = 0;
 let lastDescription = '';
 
@@ -1072,6 +1468,60 @@ function positionReport(value) {
   floor.setAttribute('opacity',1-form);
 }
 
+// Each cut follows the same performance clock, so scrubbing in either direction
+// selects the same framing. The report keeps a separate full-body view.
+const stageLens = document.getElementById('stage-lens');
+const overhead = document.getElementById('overhead-shot');
+const aerialParts = Object.fromEntries([...overhead.querySelectorAll('[data-aerial]')].map(node => [node.dataset.aerial, node]));
+function frameSubject(x, y, scale, tilt = 0) {
+  return 'translate(320 234) rotate(' + tilt + ') scale(' + scale + ') translate(' + (-x) + ' ' + (-y) + ')';
+}
+function drawOverhead(time, clubs) {
+  const flight = clamp01((time - clubRelease) / (clubCatch - clubRelease));
+  const height = 4 * flight * (1 - flight);
+  const trackX = mix(368, 411, flight) + height * 56;
+  const trackY = mix(154, 172, flight) - height * 43;
+  const depth = .98 + height * .86;
+  const angle = clubs.tossAngle - 23;
+  // The head, tucked bun and foreshortened back establish a view down onto the mat.
+  const fingers = [mix(371,396,flight), mix(163,176,flight)];
+  const wrist = [fingers[0]-7, fingers[1]+11];
+  aerialParts.reach.setAttribute('d',armShape([[326,249],[355,217],wrist,fingers], true));
+  const clubPose = ' rotate(' + angle + ') scale(' + depth + ') translate(' + (-clubMassOffset) + ' 0)';
+  aerialParts.flight.setAttribute('transform','translate(' + trackX + ' ' + trackY + ')' + clubPose);
+  aerialParts.shadow.setAttribute('transform','translate(' + (trackX-36*height) + ' ' + (trackY+53*height) + ') rotate(' + angle + ') scale(.93) translate(' + (-clubMassOffset) + ' 0)');
+}
+function directCamera(time, pose, flat) {
+  let shot = 'wide';
+  let transform = '';
+  if (!flat) {
+    if (time >= .047 && time < .122) {
+      shot = 'floor';
+      transform = frameSubject(pose.center + 44, 334, 1.58, -3);
+    } else if (time >= .429 && time < .499) {
+      shot = 'ball-catch';
+      transform = frameSubject(pose.grip[0]-23, pose.grip[1]+10, 1.63, 3);
+    } else if (time >= .756 && time < .850) {
+      shot = 'wind-up';
+      transform = frameSubject(pose.center + 8, 252, 1.20);
+    } else if (time >= .850 && time < .904) {
+      shot = 'overhead';
+      drawOverhead(time, clubsAt(time, pose));
+    } else if (time >= .904 && time < .972) {
+      shot = 'hand';
+      transform = frameSubject(pose.grip[0]-17, pose.grip[1]+12, 2.05, -7);
+    }
+  }
+  if (transform) stageLens.setAttribute('transform', transform);
+  else stageLens.removeAttribute('transform');
+  if (illustration.dataset.shot !== shot) {
+    illustration.dataset.shot = shot;
+    stageLens.setAttribute('opacity', shot === 'overhead' ? '0' : '1');
+    overhead.setAttribute('display', shot === 'overhead' ? 'inline' : 'none');
+    signature.style.visibility = ['floor','ball-catch','overhead','hand'].includes(shot) ? 'hidden' : '';
+  }
+}
+
 function draw(value, now = performance.now()) {
   progress = clamp01(value);
   const index = chapters.findLastIndex(chapter => progress >= chapter.start);
@@ -1087,10 +1537,14 @@ function draw(value, now = performance.now()) {
   if (showingClip && !arrived && !reduced.matches) clipStart = now;
   if (!showingClip) clipStart = null;
   arrived = showingClip;
-  let poseTime = reduced.matches ? reducedPosters[index] : clamp01(progress / performanceEnd);
+  let poseTime = clamp01(progress / performanceEnd);
+  if (reduced.matches) {
+    const manualStill = clubsStill !== null && Math.abs(poseTime - clubsStill) < .003;
+    poseTime = manualStill ? clubsStill : stillRoutinePose(poseTime);
+  }
   if (showingClip && clipStart !== null) {
     const t = clamp01((now - clipStart) / clipDuration);
-    poseTime = reduced.matches ? reducedPosters[Math.min(3, Math.floor(t * 4))] : t;
+    poseTime = reduced.matches ? reducedPosters[Math.min(reducedPosters.length-1, Math.floor(t*reducedPosters.length))] : t;
     if (t < 1 && !document.hidden) schedule();
     else clipStart = null;
   }
@@ -1101,6 +1555,7 @@ function draw(value, now = performance.now()) {
     nodes[name].setAttribute('d', paths[name]);
   }
   renderApparatus(performer, poseTime, paths);
+  directCamera(poseTime, paths, reduced.matches || dialog.open || progress >= performanceEnd);
   nodes.head.setAttribute('transform', paths.head);
   nodes.shadow.setAttribute('rx', 80 - 36 * paths.altitude);
   nodes.shadow.setAttribute('opacity', .22 - .13 * paths.altitude);
@@ -1128,10 +1583,10 @@ function update(now) {
     return;
   }
   if (playing) {
-    const next = mapPlayback(Math.min(now - playbackStart, duration), 0, 1);
+    const next = Math.min(playbackLimit, mapPlayback(Math.min(now - playbackStart, duration), 0, 1));
     if (!shortScreen.matches) toScroll(next,'instant');
     draw(next);
-    if (next < 1) schedule();
+    if (next < playbackLimit) schedule();
     else stopPlayback();
   } else if (!shortScreen.matches) {
     draw((window.scrollY - storyStart()) / scrollRange());
@@ -1148,13 +1603,30 @@ function selectChapter(index) {
   else toScroll(value, reduced.matches ? 'instant' : 'smooth');
 }
 buttons.forEach((button,i) => button.addEventListener('click',() => selectChapter(i)));
-playButton.addEventListener('click',() => {
-  if (playing) { stopPlayback(); return; }
-  if (progress >= .999) progress = 0;
-  playbackStart = performance.now() - mapPlayback(progress, 1, 0);
+function playFrom(start, end = 1) {
+  playbackLimit = end;
+  playbackStart = performance.now() - mapPlayback(start, 1, 0);
   playing = true;
   setPlayLabel();
   schedule();
+}
+playButton.addEventListener('click',() => {
+  if (playing) { stopPlayback(); return; }
+  playFrom(progress >= .999 ? 0 : progress);
+});
+const clubsReplay = document.querySelector('.clubs-replay');
+const clubStillFrames = [.804, .882, .947];
+clubsReplay.hidden = false;
+clubsReplay.addEventListener('click', () => {
+  if (reduced.matches) {
+    stopPlayback();
+    clubsStill = clubStillFrames[(clubStillFrames.indexOf(clubsStill) + 1) % clubStillFrames.length];
+    const value = clubsStill * performanceEnd;
+    if (!shortScreen.matches) toScroll(value, 'instant');
+    draw(value);
+    return;
+  }
+  playFrom(clubsStart * performanceEnd, .985 * performanceEnd);
 });
 for (const event of ['wheel','touchstart','pointerdown']) {
   window.addEventListener(event,e => {
@@ -1171,14 +1643,22 @@ illustration.addEventListener('click',() => {
     openReport.click();
   }
 });
-openReport.addEventListener('click',() => {
+const notebookReport = document.querySelector('[data-lesson-report]');
+let reportOpener = null;
+let progressBeforeReport = 0;
+function showReport(event) {
+  reportOpener = event.currentTarget;
+  progressBeforeReport = progress;
   stopPlayback();
-  if (!shortScreen.matches) toScroll(1,'instant');
-  draw(1);
+  if (reportOpener === openReport && !shortScreen.matches) toScroll(1,'instant');
   dialog.showModal();
   clipStart = reduced.matches ? null : performance.now();
+  previousPose = -1;
+  draw(1);
   schedule();
-});
+}
+openReport.addEventListener('click', showReport);
+notebookReport.addEventListener('click', showReport);
 dialog.querySelector('[data-close]').addEventListener('click',() => dialog.close());
 dialog.querySelector('[data-replay]').addEventListener('click',() => {
   clipStart = performance.now();
@@ -1187,9 +1667,13 @@ dialog.querySelector('[data-replay]').addEventListener('click',() => {
 dialog.addEventListener('close',() => {
   clipStart = null;
   previousPose = -1;
+  if (reportOpener === notebookReport) draw(progressBeforeReport);
+  reportOpener?.focus({preventScroll:true});
+  reportOpener = null;
   schedule();
 });
 function syncLayout() {
+  clubsReplay.textContent = reduced.matches ? '곤봉 다음 자세 보기' : '곤봉 던져 받기 재생';
   previousPose = -1;
   cue.textContent = shortScreen.matches ? '장면 선택' : '스크롤로 이어 보기';
   schedule();
@@ -1202,7 +1686,7 @@ window.addEventListener('resize',syncLayout);
 window.addEventListener('pageshow',syncLayout);
 // A direct link to an apparatus begins at its representative pose.
 function seekLinkedApparatus() {
-  const samples = new Map([['#hoop', .085], ['#ball', .535], ['#ribbon', .886]]);
+  const samples = new Map([['#hoop',.085*clubsStart],['#ball',.535*clubsStart],['#ribbon',.886*clubsStart],['#clubs',.88]]);
   if (!samples.has(location.hash)) return;
   stopPlayback();
   const target = samples.get(location.hash) * performanceEnd;
