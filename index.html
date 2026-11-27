@@ -139,10 +139,12 @@ h1,h2,p{margin:0}
 .story-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 0 22px; }
 @media (max-width: 520px) {
   .tile-label { font-size: 48px; }
+  .story-actions { column-gap: 15px; }
+}
+@media (max-width: 520px), (max-height: 530px) and (orientation: landscape) {
   .story[data-reading-sheet] .report-intro { display: none; }
   .story[data-reading-sheet] .report-transcript { display: block; }
   .report-transcript strong { color: var(--coffee); font-weight: 650; }
-  .story-actions { column-gap: 15px; }
 }
 .copy { min-width: 0; }
 .captions { display: grid; align-items: start; }
