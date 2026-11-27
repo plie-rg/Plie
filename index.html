@@ -1933,7 +1933,8 @@ window.addEventListener('load',updateVisibility);
 if (typeof IntersectionObserver === 'function') {
   new IntersectionObserver(updateVisibility).observe(illustration);
 }
-watchMedia(reduced,() => {
+// Use a separate observer because the frame renderer polls the motion query during playback.
+watchMedia(matchMedia(reduced.media),() => {
   playing = !pinnedReport && wantsAutoplay();
   renderFrame(!playing);
   syncClock();
