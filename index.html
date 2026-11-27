@@ -106,58 +106,141 @@ h1,h2,p{margin:0}
 .primary-nav,.head-actions{display:flex;align-items:center;gap:clamp(13px,1.4vw,25px)}
 .primary-nav a{font-size:.92rem;color:var(--muted);white-space:nowrap;padding:12px 0}
 .primary-nav a:hover,.primary-nav a:focus-visible{color:var(--ink);text-decoration:underline;text-underline-offset:5px}
-.contact,.open-report{display:inline-flex;align-items:center;justify-content:center;padding:9px 18px;min-height:40px;background:var(--coffee);border:1px solid var(--coffee);border-radius:6px;color:var(--paper);font:inherit;font-size:.90rem;cursor:pointer}
-.contact:hover,.open-report:hover{background:#483b2d}
+.contact{display:inline-flex;align-items:center;justify-content:center;padding:9px 18px;min-height:40px;background:var(--coffee);border:1px solid var(--coffee);border-radius:6px;color:var(--paper);font:inherit;font-size:.90rem;cursor:pointer}
+.contact:hover{background:#483b2d}
 .nav-toggle{display:none}
-.story{position:relative}
-.stage{min-height:calc(100svh - var(--nav-height));display:flex;flex-direction:column;justify-content:center;padding:0 var(--rim);background:var(--paper)}
-.stage-inner{width:min(100%,1440px);margin:0 auto;flex:1;display:flex;flex-direction:column}
-.enhanced .story{height:calc(397svh - var(--nav-height))}
-.enhanced .stage{position:sticky;top:var(--nav-height);height:calc(100svh - var(--nav-height))}
-.composition{display:grid;grid-template-columns:minmax(0,1.37fr) minmax(0,1fr);align-items:center;flex:1;gap:clamp(22px,5vw,88px)}
-.art{display:block;width:100%;height:auto;max-height:65svh}
-.art text{font-family:inherit;letter-spacing:-.03em}
-.art[data-received="true"]{cursor:pointer}
-.copy{position:relative;display:grid;align-items:center;min-width:0}
-.caption{grid-area:1/1;pointer-events:none}
-.caption[aria-hidden="true"]{visibility:hidden}
-.caption[aria-hidden="false"]{pointer-events:auto}
-.term{font-size:clamp(.85rem,1.1vw,1rem);font-weight:600;line-height:1.45;letter-spacing:-.02em;color:var(--coffee);margin-bottom:15px}
-.caption h2{font-size:clamp(2rem,3.65vw,4.25rem);line-height:1.21;letter-spacing:-.071em}
-.caption h2 span,.caption h2 b{display:block}
-.caption h2 b{font-weight:680}
-.lesson{margin-top:clamp(13px,2.2vh,24px);max-width:30em;font-size:clamp(1rem,1.2vw,1.18rem);color:var(--muted);line-height:1.74;letter-spacing:-.02em}
-.story-jump{display:inline-flex;align-items:center;min-height:42px;margin-top:8px;color:var(--coffee);font-size:.92rem;font-weight:600;text-decoration:underline;text-decoration-color:var(--bronze);text-underline-offset:5px}
-.open-report{margin-top:16px}
-.enhanced .caption[aria-hidden="false"] .term,.enhanced .caption[aria-hidden="false"] h2 b,.enhanced .caption[aria-hidden="false"] .lesson{animation:copy-in .38s cubic-bezier(.18,.7,.27,1) both}
-.enhanced .caption[aria-hidden="false"] h2 span:nth-child(2) b{animation-delay:.045s}
-.enhanced .caption[aria-hidden="false"] .lesson{animation-delay:.08s}
-@keyframes copy-in{from{opacity:0;transform:translate(8px,7px)}to{opacity:1;transform:none}}
-.dock{border-top:1px solid var(--line);padding:17px 0 20px;display:flex;justify-content:space-between;align-items:center;gap:20px}
-.transport,.timeline{display:flex;align-items:center}
-.transport{gap:18px}
-.play{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:43px;background:transparent;color:var(--coffee);padding:7px 15px;font:inherit;font-size:.9rem;border:1px solid #ac9881;border-radius:99px;cursor:pointer}
-.play:hover{background:var(--soft)}
-.play-mark{width:11px;height:12px;background:var(--coffee);clip-path:polygon(12% 0,100% 50%,12% 100%)}
-.play[data-playing="true"] .play-mark{clip-path:polygon(0 0,35% 0,35% 100%,65% 100%,65% 0,100% 0,100% 100%,0 100%)}
-.cue{font-size:.85rem;color:var(--muted)}
-.timeline{gap:clamp(14px,2.5vw,44px)}
-.timeline button{font:inherit;font-size:.9rem;color:var(--muted);min-height:44px;padding:4px 0;background:none;border:0;cursor:pointer;display:flex;gap:9px;align-items:center}
-.timeline button::before{content:"";width:15px;height:2px;background:#c4b9aa;transition:width .2s}
-.timeline button[aria-pressed="true"],.timeline button:hover{color:var(--ink)}
-.timeline button[aria-pressed="true"]::before{width:32px;background:var(--coffee)}
-.report-dialog{border:1px solid var(--line);padding:0;border-radius:12px;background:var(--paper);color:var(--ink);width:min(92vw,455px);max-height:89svh}
-.report-dialog::backdrop{background:#292117a6}
-.report-page{padding:22px clamp(18px,4vw,28px) 28px}.report-head{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--coffee);font-size:.86rem}
-.report-page h2{margin:12px 0 20px;font-size:clamp(1.55rem,5vw,2rem);letter-spacing:-.06em}
-.report-page h3{font-size:1rem;margin:17px 0 5px}.report-page p{font-size:1rem;line-height:1.6}
-.report-page button{font:inherit;color:var(--coffee);background:transparent;border:1px solid #b3a695;padding:6px 12px;min-height:36px;border-radius:24px;cursor:pointer}
-.record-art{background:var(--soft);border-radius:5px;display:block;width:100%;height:clamp(125px,27vh,215px)}
-.record-controls,.original-reports{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:.86rem}
-.record-controls{justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
-.original-reports{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
-.original-reports a{min-height:36px;display:inline-flex;align-items:center;color:var(--coffee);text-decoration:underline;text-underline-offset:4px}
-.original-reports span{font-weight:600}
+.story {
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+}
+.stage {
+  display: grid;
+  align-items: center;
+  min-height: min(860px, calc(100svh - var(--nav-height)));
+  padding: clamp(20px, 4.5vh, 52px) var(--rim);
+}
+.stage-inner { width: min(100%, 1440px); margin-inline: auto; }
+.composition {
+  display: grid;
+  grid-template-columns: minmax(0, 1.56fr) minmax(0, 1fr);
+  gap: clamp(32px, 5.5vw, 96px);
+  align-items: center;
+}
+.art {
+  display: block;
+  width: 100%;
+  max-height: min(65svh, 610px);
+  background: var(--paper);
+}
+.art:not([data-shot="wide"]) #stage-signature { opacity: 0; }
+.copy { min-width: 0; }
+.captions { display: grid; align-items: start; }
+.caption { grid-area: 1 / 1; }
+.caption[aria-hidden="true"] { visibility: hidden; }
+.term {
+  color: var(--coffee);
+  margin: 0 0 clamp(12px, 2vh, 24px);
+  font-size: .97rem;
+  font-weight: 600;
+  letter-spacing: -.02em;
+}
+.caption h2 {
+  font-size: clamp(2.15rem, 3.9vw, 4.5rem);
+  line-height: 1.16;
+  letter-spacing: -.075em;
+  font-weight: 670;
+}
+.lesson {
+  margin-top: clamp(15px, 2.3vh, 25px);
+  max-width: 25em;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.2vw, 1.15rem);
+  line-height: 1.65;
+  letter-spacing: -.025em;
+}
+.story-jump {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 8px;
+  color: var(--coffee);
+  font-size: .94rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--bronze);
+  text-underline-offset: 5px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .enhanced .caption[aria-hidden="false"] { animation: caption-cut .24s ease-out; }
+  @keyframes caption-cut {
+    from { opacity: .25; transform: translateX(4px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+.dock {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(18px,4vw,60px);
+  margin-top: clamp(15px,2.8vw,38px);
+  padding-top: 9px;
+  border-top: 1px solid var(--line);
+}
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: clamp(10px,1.4vw,25px);
+  width: min(66%,640px);
+}
+.timeline button {
+  --elapsed: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: .92rem;
+  padding: 0;
+  cursor: pointer;
+}
+.timeline button::before, .timeline button::after {
+  content: "";
+  width: clamp(16px,2.7vw,42px);
+  height: 2px;
+  background: var(--line);
+}
+.timeline button::after {
+  position: absolute;
+  left: 0;
+  background: var(--coffee);
+  transform: scaleX(var(--elapsed));
+  transform-origin: left;
+}
+.timeline button[aria-pressed="true"] { color: var(--ink); font-weight: 650; }
+.timeline button[aria-pressed="true"]::before { background: #b8a78c; }
+.play {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  min-width: 94px;
+  min-height: 44px;
+  border: 1px solid #b3a38d;
+  border-radius: 30px;
+  background: transparent;
+  color: var(--coffee);
+  font: inherit;
+  font-size: .9rem;
+  cursor: pointer;
+}
+.play:hover { background: var(--soft); }
+.play-mark { width: 10px; height: 11px; background: currentColor; clip-path: polygon(5% 0,100% 50%,5% 100%); }
+.play[data-playing="true"] .play-mark { clip-path: polygon(0 0,35% 0,35% 100%,65% 100%,65% 0,100% 0,100% 100%,0 100%); }
+
 .pose-study{margin:26px 0 0;width:min(100%,370px)}
 .pose-study figcaption{color:var(--muted);font-size:.81rem;margin-bottom:4px}
 .pose-trio{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--line)}
@@ -172,28 +255,48 @@ h1,h2,p{margin:0}
   .masthead[data-open="true"] .primary-nav{display:grid;position:absolute;top:100%;left:0;right:0;grid-template-columns:repeat(2,1fr);padding:12px var(--rim) 18px;background:var(--paper);border-bottom:1px solid var(--line);box-shadow:0 8px 14px #3328180d;gap:0 22px}
   .primary-nav a{border-bottom:1px solid var(--line);padding:13px 2px}
 }
-@media(max-width:720px){
- :root{--nav-height:59px}
- .header-inner{gap:10px}.brand img{height:32px;width:60px}.brand span{font-size:.77rem}.head-actions{gap:12px}.contact{font-size:.84rem;min-height:36px;padding:6px 12px}
- .composition{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:center;gap:5px;padding:6px 0 12px}
- .art{width:min(100%,495px);max-height:33svh;justify-self:center}
- .term{font-size:.84rem;margin-bottom:7px}.caption h2{font-size:clamp(1.65rem,6.65vw,2.68rem);line-height:1.19}
- .lesson{font-size:1rem;margin-top:9px;line-height:1.5}.story-jump{margin-top:4px;font-size:.86rem;min-height:38px}
- .open-report{margin-top:9px;padding:6px 12px;min-height:37px;font-size:.86rem}
- .dock{display:grid;grid-template-columns:auto 1fr;gap:8px;padding:7px 0 max(9px,env(safe-area-inset-bottom))}
- .transport .cue{display:none}.play{font-size:.81rem;padding:6px 9px;gap:6px;min-height:40px}
- .timeline{justify-content:flex-end;gap:10px}.timeline button{font-size:.81rem;white-space:nowrap}.timeline button::before{display:none}
- .timeline button[aria-pressed="true"]{text-decoration:underline;text-underline-offset:5px}
- .pose-study{margin-top:14px;width:min(100%,340px)}.pose-trio img{height:51px}
+@media (max-width: 720px) {
+  :root { --nav-height: 59px; }
+  .header-inner { gap: 10px; }
+  .brand img { height:32px; width: 60px; }
+  .brand span { font-size: .8rem; }
+  .head-actions { gap: 12px; }
+  .contact { font-size: .86rem; min-height: 38px; padding: 6px 12px; }
+  .stage { min-height: auto; padding: 14px var(--rim) 12px; }
+  .composition { grid-template-columns: 1fr; gap: clamp(8px, 2vh, 17px); }
+  .art { max-height: min(43svh, 380px); width: min(100%, 540px); justify-self: center; }
+  .term { font-size: .87rem; margin-bottom: 6px; }
+  .caption h2 { font-size: clamp(1.85rem, 7vw, 2.75rem); line-height: 1.13; }
+  .lesson { font-size: 1rem; line-height: 1.52; margin-top: 9px; max-width: 31em; }
+  .story-jump { margin-top: 2px; font-size: .88rem; }
+  .dock { margin-top: 9px; padding-top: 2px; gap: 15px; }
+  .timeline { flex: 1; gap: 6px; }
+  .timeline button { gap: 5px; font-size: .86rem; }
+  .timeline button::before,.timeline button::after { width: 12px; }
+  .play { min-width: 78px; font-size: .84rem; }
+  .pose-study { margin-top:14px; width:min(100%,340px); }
+  .pose-trio img { height:51px; }
 }
-@media(max-width:720px) and (max-height:680px){.art{max-height:26svh}.lesson{font-size:.94rem;line-height:1.45}.term{margin-bottom:4px}}
-@media(max-width:370px){.brand span{display:none}.timeline{gap:7px}.timeline button{font-size:.76rem;letter-spacing:-.04em}.play{padding-inline:7px;gap:4px}.dock{gap:6px}}
-@media(max-height:520px){
- .enhanced .story{height:auto}.enhanced .stage{position:relative;top:auto;height:auto}
- .composition{grid-template-columns:1.13fr 1fr;grid-template-rows:auto;gap:18px;padding:16px 0}.art{max-height:59vh}
- .caption h2{font-size:clamp(1.4rem,3.7vw,2.1rem)}.term{margin-bottom:5px}.lesson{font-size:.93rem;line-height:1.45}.dock{padding:3px 0}
+@media (max-width: 370px) {
+  .brand span { display: none; }
+  .dock { gap: 10px; }
+  .timeline { gap: 3px; }
+  .timeline button { gap: 4px; }
+  .timeline button::before,.timeline button::after { width: 8px; }
+  .play { min-width: 73px; }
 }
-@media(prefers-reduced-motion:reduce){*,*::before{scroll-behavior:auto!important;transition:none!important}.enhanced .caption *{animation:none!important}}
+@media (max-height: 530px) and (orientation: landscape) {
+  .stage { min-height: unset; padding-block: 10px; }
+  .composition { grid-template-columns: 1.3fr 1fr; gap: 18px; }
+  .art { max-height: 58svh; }
+  .caption h2 { font-size: clamp(1.5rem,3.3vw,2.2rem); }
+  .term { margin-bottom: 4px; }
+  .lesson { font-size: 1rem; margin-top: 6px; line-height: 1.45; }
+  .story-jump, .dock { margin-top: 2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before { scroll-behavior: auto!important; transition: none!important; }
+}
 
 .academy-home {
   --ah-paper: #faf8f4;
@@ -328,225 +431,6 @@ h1,h2,p{margin:0}
     transition: transform 180ms ease-out;
   }
 }
-/* The cropped hoop and the original ring-leap illustration scale independently. */
-.plie-poster {
-  position: relative; isolation: isolate; display: grid; align-items: center;
-  min-height: max(510px, calc(100vh - var(--nav-height,74px)));
-  min-height: max(510px, calc(100svh - var(--nav-height,74px)));
-  overflow: hidden; overflow: clip; color: #171511;
-  background: radial-gradient(ellipse at 82% 39%,#f1eee7 0%,#faf8f4 57%);
-}
-.plie-poster__composition { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
-.plie-poster__hoop {
-  position: absolute; top: 50%; right: -12vw; width: min(75vw,max(65vw,128vh)); width: min(75vw,max(65vw,128svh));
-  height: auto; display: block; transform: translateY(-50%);
-}
-.plie-poster__performer {
-  position: absolute; right: 9%; top: 49%; transform: translateY(-50%);
-  width: min(33.5vw,61vh); width: min(33.5vw,61svh); height: auto; display: block;
-}
-.plie-poster__copy { box-sizing: border-box; position: relative; padding: 46px 0 50px; width: fit-content; max-width: 50%; margin-left: clamp(32px,8.3vw,180px); }
-.plie-poster__places { margin: 0 0 clamp(19px,3.4vh,40px); display: flex; gap: 12px; align-items: center; color: #5f4f3d; font-size: .9rem; line-height: 1.45; letter-spacing: .05em; font-weight: 600; }
-.plie-poster__places::before { content: ""; display: block; width: 32px; height: 1px; background: #8a7357; }
-.plie-poster__title { margin: 0; color: #171511; }
-.plie-poster__signature { width: clamp(200px,min(24.6vw,46vh),410px); height: auto; display: block; }
-.plie-poster__title span {
-  display: block; margin-top: clamp(9px,2.2vh,23px);
-  font: 620 clamp(2.05rem,3.65vw,4.3rem)/1.19 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
-  letter-spacing: -.082em; word-break: keep-all;
-}
-.plie-poster__courses { margin: 14px 0 0; color: #72695f; font-size: clamp(1rem,1.21vw,1.18rem); line-height: 1.53; letter-spacing: -.025em; }
-.plie-poster__action {
-  display: inline-flex; align-items: center; justify-content: center; margin-top: clamp(24px,4.35vh,45px);
-  min-height: 46px; padding: 10px 24px; box-sizing: border-box; font: 600 .95rem/1.45 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
-  color: #faf8f4; background: #5f4f3d; border: 1px solid #5f4f3d; border-radius: 100px; text-decoration: none;
-}
-.plie-poster__action:hover { color: #faf8f4; background: #171511; border-color: #171511; }
-.plie-poster__action:focus-visible { outline: 2px solid #171511; outline-offset: 5px; }
-@media (min-aspect-ratio: 19/10) and (min-width: 900px) {
-  .plie-poster__copy { padding-block: 30px; }
-  .plie-poster__hoop { width: max(62vw,109svh); right: -6vw; }
-}
-@media (max-width: 900px) and (min-aspect-ratio: 1/1) {
-  .plie-poster__copy { margin-left: 6.4vw; }
-  .plie-poster__title span { font-size: clamp(1.85rem,4.05vw,2.65rem); }
-  .plie-poster__hoop { width: max(67vw,105svh); right: -13vw; }
-  .plie-poster__performer { right: 4.2%; width: min(40vw,61svh); }
-}
-@media (max-aspect-ratio: 1/1) {
-  .plie-poster {
-    display: block; min-height: max(550px,calc(100vh - var(--nav-height,62px))); min-height: max(550px,calc(100svh - var(--nav-height,62px)));
-    background: radial-gradient(ellipse at 80% 76%,#f1eee7 0%,#faf8f4 58%);
-  }
-  .plie-poster__copy { margin: 0 0 0 clamp(22px,6.4vw,74px); max-width: 92%; padding: clamp(24px,5.5svh,62px) 0 0; }
-  .plie-poster__places { font-size: .86rem; margin-bottom: clamp(13px,2.2svh,27px); }
-  .plie-poster__signature { width: clamp(143px,min(36vw,26svh),260px); }
-  .plie-poster__title span { font-size: clamp(1.9rem,5vw,3.1rem); margin-top: 9px; }
-  .plie-poster__courses { margin-top: 6px; font-size: clamp(.96rem,2.5vw,1.1rem); }
-  .plie-poster__action { margin-top: 17px; padding: 9px 19px; min-height: 44px; }
-  .plie-poster__hoop { width: max(120vw,73svh); max-width: 156vw; right: -39vw; top: 74%; }
-  .plie-poster__performer { right: 3.2%; top: 71%; width: min(67vw,48svh); }
-}
-@media (max-width: 520px) and (max-height: 650px) and (orientation: portrait) {
-  .plie-poster { min-height: max(470px,calc(100svh - var(--nav-height,60px))); }
-  .plie-poster__copy { padding-top: 18px; }
-  .plie-poster__places { margin-bottom: 10px; }
-  .plie-poster__signature { width: 127px; }
-  .plie-poster__title span { font-size: 1.7rem; }
-  .plie-poster__action { margin-top: 11px; }
-  .plie-poster__performer { width: min(66vw,43svh); top: 77%; }
-  .plie-poster__hoop { top: 82%; }
-}
-@media (max-height: 520px) and (orientation: landscape) {
-  .plie-poster { min-height: max(305px,calc(100svh - var(--nav-height,59px))); }
-  .plie-poster__copy { padding-block: 16px; }
-  .plie-poster__places { margin-bottom: 9px; }
-  .plie-poster__signature { width: min(21vw,32svh); }
-  .plie-poster__title span { margin-top: 5px; font-size: clamp(1.45rem,3.7vw,2.2rem); }
-  .plie-poster__courses { margin-top: 5px; }
-  .plie-poster__action { margin-top: 10px; min-height: 40px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .plie-poster *, .plie-poster *::before { animation: none; transition: none; }
-}
-
-/* The two leaves form one spread with a marked passage and a fine central fold. */
-.lesson-notebook {
-  --ln-ink: #302b24;
-  --ln-quiet: #685b4b;
-  --ln-bronze: #897050;
-  padding: clamp(2.4rem, 6.5vw, 6.2rem) var(--rim, 5vw);
-  background: #f0ece5;
-  color: var(--ln-ink);
-  scroll-margin-top: calc(var(--nav-height, 74px) + 12px);
-}
-.ln-book {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  width: min(100%, 1160px);
-  margin-inline: auto;
-  border-block: 1px solid #d9d0c3;
-  box-shadow: 0 3px 0 -1px #f8f5ef, 0 4px 0 -1px #d8cec0;
-}
-.ln-page {
-  min-width: 0;
-  padding: clamp(1.6rem, 3.8vw, 3.7rem) clamp(1.45rem, 4.15vw, 4.3rem);
-}
-.ln-observation {
-  background: linear-gradient(to right, #fcfaf6 0%, #fcfaf6 92%, #f0ebe3 100%);
-  border-inline-end: 1px solid #d8cebf;
-}
-.ln-coaching {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  background: linear-gradient(to right, #f3eee6, #fcfaf6 5%, #fcfaf6);
-}
-.ln-source {
-  display: flex;
-  align-items: baseline;
-  gap: .85em;
-  margin: 0 0 1.05rem;
-  font-size: .9rem;
-  font-weight: 650;
-  color: var(--ln-quiet);
-  letter-spacing: -.025em;
-}
-.ln-source span { padding-inline-start: .85em; border-inline-start: 1px solid #c7bba8; font-weight: 400; }
-.lesson-notebook h2 {
-  margin: 0;
-  font-size: clamp(1.95rem, 3.6vw, 3.65rem);
-  line-height: 1.23;
-  font-weight: 650;
-  letter-spacing: -.068em;
-}
-.lesson-notebook h3 {
-  margin: 0 0 .47rem;
-  color: var(--ln-quiet);
-  font-family: inherit;
-  font-size: .93rem;
-  font-weight: 650;
-  line-height: 1.45;
-  letter-spacing: -.035em;
-}
-.ln-sketch {
-  display: block;
-  width: min(100%, 282px);
-  height: auto;
-  margin: clamp(.7rem, 1.6vw, 1.3rem) 0 clamp(.9rem, 1.8vw, 1.4rem);
-}
-.ln-flight { stroke: #a68c6c; stroke-width: 1.4; stroke-dasharray: 2 6; stroke-linecap: round; }
-.ln-ball-earlier { stroke: #988265; stroke-width: 1.4; }
-.ln-ball-earlier circle:first-child { opacity: .59; }
-.ln-ball-earlier circle:nth-child(2) { fill: #eae1d4; }
-.ln-ball-now { fill: #9a7b56; }
-.ln-ball-glint { stroke: #e8dac7; stroke-width: 1.25; stroke-linecap: round; }
-.ln-palm { stroke: #655745; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
-.ln-text {
-  max-width: 33em;
-  margin: 0;
-  font-size: clamp(1rem, 1.16vw, 1.09rem);
-  color: #4a4238;
-  line-height: 1.76;
-  letter-spacing: -.035em;
-}
-.ln-coaching blockquote {
-  margin: 0;
-  max-width: 18em;
-  font-family: "Nanum Myeongjo", Batang, "바탕", Georgia, serif;
-  font-size: clamp(1.28rem, 1.95vw, 1.85rem);
-  font-weight: 500;
-  line-height: 1.64;
-  letter-spacing: -.048em;
-}
-.ln-coaching em {
-  font-style: normal;
-  text-decoration-line: underline;
-  text-decoration-color: #c8b28c;
-  text-decoration-thickness: 2px;
-  text-underline-offset: .19em;
-}
-.ln-next {
-  margin-top: clamp(1.1rem, 2.2vw, 1.85rem);
-  padding-top: clamp(.9rem, 1.65vw, 1.4rem);
-  border-top: 1px solid #ded5c9;
-  width: 100%;
-}
-.ln-report {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  margin: .65rem 0 -.4rem;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  font: inherit;
-  font-size: .92rem;
-  font-weight: 600;
-  color: #65533d;
-  text-align: start;
-  text-decoration: underline;
-  text-decoration-color: #a99171;
-  text-underline-offset: .28em;
-  cursor: pointer;
-}
-.ln-report:is(:hover, :focus-visible) { color: var(--ln-ink); text-decoration-color: currentColor; }
-@media(max-width: 720px) {
-  .lesson-notebook { padding-block: 2.3rem; }
-  .ln-book { grid-template-columns: 1fr; }
-  .ln-page { padding: 1.65rem clamp(1.15rem, 6vw, 2.35rem); }
-  .ln-observation {
-    border-inline-end: 0;
-    border-bottom: 1px solid #d8cebf;
-    background: linear-gradient(to bottom, #fcfaf6 0%, #fcfaf6 95%, #f4efe7);
-  }
-  .ln-coaching { background: linear-gradient(to bottom, #f3eee6, #fcfaf6 9px); }
-  .ln-source { margin-bottom: .75rem; }
-  .ln-sketch { width: min(100%, 220px); margin: .8rem 0 .9rem; }
-  .ln-next { margin-top: 1.05rem; padding-top: .95rem; }
-}
-button.clubs-replay { border: 0; background: transparent; font-family: inherit; padding: 0; cursor: pointer; }
   </style>
 </head>
 <body id="home">
@@ -561,103 +445,15 @@ button.clubs-replay { border: 0; background: transparent; font-family: inherit; 
   </header>
 
   <main>
-    <section class="plie-poster" aria-labelledby="plie-poster-title">
-  <div class="plie-poster__composition" aria-hidden="true">
-    <svg class="plie-poster__hoop" viewBox="0 0 1000 1000" fill="none" focusable="false">
-      <defs>
-        <linearGradient id="poster-bronze" x1="86" y1="173" x2="877" y2="845" gradientUnits="userSpaceOnUse">
-          <stop stop-color="#5f4f3d"/><stop offset=".21" stop-color="#8a7357"/>
-          <stop offset=".4" stop-color="#c8ad7f"/><stop offset=".56" stop-color="#8a7357"/>
-          <stop offset=".78" stop-color="#5f4f3d"/><stop offset="1" stop-color="#c8ad7f"/>
-        </linearGradient>
-      </defs>
-      <g transform="rotate(-16 500 500)">
-        <ellipse cx="500" cy="500" rx="456" ry="484" stroke="#5f4f3d" stroke-width="9.5"/>
-        <ellipse cx="500" cy="500" rx="456" ry="484" stroke="url(#poster-bronze)" stroke-width="8"/>
-        <ellipse cx="500" cy="500" rx="458.2" ry="486.2" stroke="#c8ad7f" opacity=".85" stroke-width=".9"/>
-        <ellipse cx="500" cy="500" rx="453.4" ry="481.4" stroke="#5f4f3d" opacity=".8" stroke-width=".8"/>
-        <ellipse cx="500" cy="500" rx="456" ry="484" pathLength="1000" stroke="#faf8f4" stroke-width="1.25"
-          stroke-linecap="round" opacity=".7" stroke-dasharray="104 64 43 231 61 188 137 172"/>
-        <ellipse cx="500" cy="500" rx="456" ry="484" pathLength="1000" stroke="#5f4f3d" stroke-width="9"
-          opacity=".63" stroke-dashoffset="52" stroke-dasharray=".45 1.2 .45 1.2 .45 995.8"/>
-      </g>
-    </svg>
-    <img class="plie-poster__performer" src="./assets/home/poster-ring-leap.svg" width="396" height="270" alt="">
-  </div>
-  <div class="plie-poster__copy">
-    <p class="plie-poster__places">서울 강남 · 마곡</p>
-    <h1 class="plie-poster__title" id="plie-poster-title">
-      <img class="plie-poster__signature" src="./assets/home/plie-signature.svg" width="250" height="133" alt="플리에">
-      <span>리듬체조 아카데미</span>
-    </h1>
-    <p class="plie-poster__courses">유아반부터 선수 준비반까지</p>
-    <a class="plie-poster__action" href="#class-path">수업 둘러보기</a>
-  </div>
-</section>
-<section class="lesson-notebook" id="lesson-note" aria-labelledby="lesson-note-title">
-  <div class="ln-book">
-    <div class="ln-page ln-observation">
-      <p class="ln-source">선생님의 수업 노트 <span>예시 기록</span></p>
-      <h2 id="lesson-note-title">볼을 받는 순간</h2>
-      <svg class="ln-sketch" viewBox="0 0 316 106" fill="none" aria-hidden="true" focusable="false">
-        <path class="ln-flight" d="M20 54C56 3 124 9 164 24S223 55 243 66"/>
-        <g class="ln-ball-earlier">
-          <circle cx="64" cy="22" r="8.6"/>
-          <circle cx="168" cy="26" r="9.7"/>
-        </g>
-        <circle class="ln-ball-now" cx="247" cy="69" r="12"/>
-        <path class="ln-ball-glint" d="M240.3 66.5q1.5-4.1 5.2-4.8"/>
-        <g class="ln-palm">
-          <path d="M289 92c-13-2.2-19.5-2.8-28.7-1-11.1 2.2-17 4.1-28.6.4-7.8-2.4-15-6.1-22.7-11.3-2.8-1.9-.9-4.2 1.8-3.2l16.4 6.2c7.7 2.9 15.8 2.6 22.8.6"/>
-          <path d="M285 80.5c-9.6-1.1-14.9-3.8-19.9-7.2-3.5-2.4-6.1-1.5-5.4 1.4.5 2.2 2.3 4.5 5.1 6.8"/>
-        </g>
-      </svg>
-      <h3>오늘의 관찰</h3>
-      <p class="ln-text">던져 올린 볼을 끝까지 바라봤어요. 볼이 손바닥에 닿는 순간 무릎을 살짝 굽혀, 다시 튀어 오르지 않게 받았어요.</p>
-    </div>
-    <div class="ln-page ln-coaching">
-      <h3>선생님의 한마디</h3>
-      <blockquote>“볼이 손에 닿으면 <em>손과 무릎을 함께</em> 조금만 더 내려 볼까?”</blockquote>
-      <div class="ln-next">
-        <h3>다음 수업에서는</h3>
-        <p class="ln-text">볼을 받은 뒤 음악에 맞춰 한 걸음을 이어 봐요. 볼을 안은 두 손이 다음 발걸음까지 부드럽게 따라가는지 함께 살펴볼 거예요.</p>
-      </div>
-      <button class="ln-report" type="button" data-lesson-report aria-haspopup="dialog">보호자 성장 리포트 예시 보기</button>
-    </div>
-  </div>
-</section>
-    <section class="story" id="routine" aria-label="네 가지 기구로 보는 플리에의 수업과 성장 리포트">
+    <h1 class="sr-only">강남 · 마곡 플리에 리듬체조 아카데미</h1>
+    <section class="story" id="routine" aria-label="네 가지 기구로 보는 플리에 리듬체조 수업">
       <div class="stage">
         <div class="stage-inner">
           <div class="composition">
-            <svg class="art" viewBox="0 0 640 468" role="img" aria-labelledby="pose-description">
+            <svg id="routine-film" class="art" viewBox="0 0 640 468" role="img" aria-labelledby="pose-description">
               <title id="pose-description">무릎을 굽히고 세워 놓은 후프에 손을 얹는 자세</title>
-              <g data-panel="phone" opacity="0" aria-hidden="true">
-                <rect x="181" y="7" width="278" height="453" rx="35" fill="#38322b" stroke="#99856a" stroke-width="3"/>
-                <rect x="188" y="14" width="264" height="439" rx="29" fill="#f1eee7"/>
-                <rect x="284" y="21" width="72" height="9" rx="5" fill="#242019"/>
-                <text x="207" y="57" font-size="15" fill="#5f4f3d" font-weight="700">보호자 수신함</text>
-                <g data-panel="notice">
-                  <rect x="199" y="68" width="242" height="60" rx="12" fill="#fffdf8"/>
-                  <circle cx="220" cy="96" r="10" fill="#8a7357"/>
-                  <text x="240" y="92" font-weight="700" font-size="12.5" fill="#5f4f3d">플리에 리듬체조 아카데미</text>
-                  <text x="240" y="112" font-size="14.5" fill="#171511">성장 리포트가 도착했어요</text>
-                </g>
-                <rect x="285" y="439" width="70" height="4" rx="2" fill="#a89b87"/>
-              </g>
-              <g data-panel="sheet" opacity="0" aria-hidden="true">
-                <rect width="300" height="343" rx="12" fill="#fffdf8" stroke="#cfc4b2"/>
-                <text x="64" y="27" font-weight="700" font-size="12.5" fill="#6e5840">예시 리포트</text>
-                <text x="18" y="61" font-weight="700" font-size="24" fill="#171511">월간 성장 리포트</text>
-                <rect x="17" y="77" width="266" height="156" rx="7" fill="#f1eee7"/>
-                <text x="18" y="259" fill="#6e5840" font-weight="700" font-size="13">이달의 동작</text>
-                <text x="18" y="280" fill="#302b25" font-size="17">후프 · 볼 · 리본 · 곤봉</text>
-                <path d="M18 293 H282" stroke="#d9d1c4"/>
-                <text x="18" y="314" fill="#6e5840" font-weight="700" font-size="13">다음 연습</text>
-                <text x="18" y="334" fill="#302b25" font-size="15">볼을 받고 다음 박자로 이어가기</text>
-              </g>
-              <g id="stage-signature" aria-hidden="true" opacity=".19" transform="translate(26 53) scale(2.32)"><image href="./assets/home/plie-signature.svg" width="250" height="133"/></g>
-              <g id="figure-placement"><g id="stage-lens"><g id="performer">
+              <g id="stage-signature" aria-hidden="true" opacity=".095" transform="translate(26 53) scale(2.32)"><image href="./assets/home/plie-signature.svg" width="250" height="133"/></g>
+              <g id="stage-lens"><g id="performer">
                 <g data-panel="floor"><path d="M80 409 H551" stroke="#5f4f3d" opacity=".17"/></g>
                 <ellipse data-shape="shadow" cx="228" cy="408" rx="80" ry="2.8" fill="#72695f" opacity=".22"/>
 
@@ -691,11 +487,11 @@ button.clubs-replay { border: 0; background: transparent; font-family: inherit; 
       <circle r="74" pathLength="360" stroke="#c8ad7f" stroke-width="5.45" stroke-dasharray="2.2 117.8" transform="rotate(24)"/>
     </g>
   </g>
-  <g data-apparatus="ball" display="none" opacity="0" aria-hidden="true">
+  <g data-apparatus="ball" display="none" aria-hidden="true">
     <circle r="13.3" fill="url(#routine-ball-surface)"/>
     <path d="M-8.2 -5.5 Q-6 -8.6 -2.9 -8.9" stroke="#e3cfab" opacity=".68" stroke-width="1.1" fill="none" stroke-linecap="round"/>
   </g>
-  <g data-apparatus="ribbon" display="none" opacity="0" aria-hidden="true">
+  <g data-apparatus="ribbon" display="none" aria-hidden="true">
     <path data-gear-part="silk-back" fill="#705736"/>
     <path data-gear-part="silk-face" fill="#a06243"/>
     <path data-gear-part="silk-hem" fill="none" stroke="#c8ad7f" stroke-width=".65" opacity=".82"/>
@@ -703,7 +499,7 @@ button.clubs-replay { border: 0; background: transparent; font-family: inherit; 
     <path data-gear-part="handle" stroke="#a86f52" stroke-width="3.2" stroke-linecap="round" fill="none"/>
     <circle data-gear-part="swivel" r="1.6" fill="#705a3d"/>
   </g>
-  <g data-apparatus="clubs" display="none" opacity="0" aria-hidden="true">
+  <g data-apparatus="clubs" display="none" aria-hidden="true">
     <use data-gear-part="held-club" href="#routine-club"/>
     <use data-gear-part="toss-club" href="#routine-club"/>
   </g>
@@ -718,6 +514,68 @@ button.clubs-replay { border: 0; background: transparent; font-family: inherit; 
                   <circle cx="-13" cy="-11" r="6.4"/>
                 </g>
               </g></g>
+<defs>
+  <g id="round-film-body">
+    <path data-rc="farLeg" fill="#786b59"/>
+    <path data-rc="farArm" fill="#786b59"/>
+    <path data-rc="leg" fill="#30271f"/>
+    <path data-rc="torso" fill="#30271f"/>
+    <path data-rc="seam" fill="none" stroke="#c8ad7f" stroke-linecap="round"/>
+    <g data-rc="face" fill="#30271f">
+      <ellipse cx="-10" cy="-12" rx="7" ry="6.5"/>
+      <path d="M-14-6Q-12-18 1-17Q12-16 13-4L15 .1Q16 2 13 4Q12 11 6 15Q2 18-4 15Q-14 8-14-6Z"/>
+      <path d="M-9 9Q-5 14 1 15" stroke="#7f6b51" fill="none" stroke-width="1.05"/>
+    </g>
+  </g>
+  <g id="round-film-arm"><path data-rc="arm" fill="#30271f"/></g>
+  <linearGradient id="round-film-hoop" x1=".05" y1=".2" x2=".97" y2=".8">
+    <stop stop-color="#58462e"/><stop offset=".27" stop-color="#b39461"/><stop offset=".56" stop-color="#795c37"/><stop offset="1" stop-color="#b19873"/>
+  </linearGradient>
+</defs>
+<g id="film-hoop-floor" display="none" aria-hidden="true">
+  <rect width="640" height="468" fill="#f1eee7"/>
+  <path data-rc="floorMarks" fill="none" stroke="#c4b39c" stroke-width="1.15"/>
+  <path data-rc="ringShadow" fill="none" stroke="#6d5941" opacity=".15" stroke-width="4.5" stroke-linecap="round"/>
+  <use href="#round-film-body"/>
+  <path data-rc="hoop" fill="none" stroke="url(#round-film-hoop)" stroke-width="8.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path data-rc="hoopTape" fill="none" stroke="#524536" stroke-width="8.3" stroke-linecap="butt"/>
+  <path data-rc="glint" fill="none" stroke="#d8c49b" stroke-width="1.8" stroke-linecap="round"/>
+  <use href="#round-film-arm"/>
+</g>
+<g id="film-ball-under" display="none" aria-hidden="true">
+  <rect width="640" height="468" fill="#f5f1e8"/>
+  <path data-rc="matEdge" fill="none" stroke="#d0c3af" stroke-width="1"/>
+  <use href="#round-film-body"/>
+  <use href="#round-film-arm"/>
+  <g data-rc="ball">
+    <circle r="13.3" fill="url(#routine-ball-surface)"/>
+    <path d="M-7.6-6.7Q-5-9-1.9-9" fill="none" stroke="#e3cfab" stroke-width="1.05" opacity=".68" stroke-linecap="round"/>
+  </g>
+</g>
+<g id="ribbon-axial-shot" display="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="ribbon-axial-face" gradientUnits="userSpaceOnUse" x1="84" y1="85" x2="500" y2="410">
+      <stop stop-color="#b29475"/>
+      <stop offset=".43" stop-color="#b57e59"/>
+      <stop offset=".74" stop-color="#a06243"/>
+      <stop offset="1" stop-color="#93583d"/>
+    </linearGradient>
+    <linearGradient id="ribbon-axial-back" gradientUnits="userSpaceOnUse" x1="80" y1="82" x2="530" y2="400">
+      <stop stop-color="#a18b72"/>
+      <stop offset=".50" stop-color="#866b4c"/>
+      <stop offset="1" stop-color="#5f4f3d"/>
+    </linearGradient>
+  </defs>
+  <g data-ribbon-coils=""></g>
+  <g data-ribbon-ferrule="">
+    <path d="M9 7.2 C27 21 57 44 94 73 L188 148 L185 153 L90 75 C56 48 24 23 7 9 Z" fill="#69543c"/>
+    <path d="M19 15.7 C52 41.6 89 71.2 120 96.2" fill="none" stroke="#c8ad7f" stroke-width="1.05" stroke-linecap="round"/>
+    <path d="M1 1 L5.6 4.6 M7.6 6.2 L14 11.1" stroke="#5f4f3d" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+    <ellipse cx="1" cy="1" rx="2.5" ry="1.45" transform="rotate(39 1 1)" fill="none" stroke="#8a7357" stroke-width="1.1"/>
+    <path d="M7.6 3.8 L13 8.2 Q14.4 9.6 12.8 11.2 L11.9 12 L5.8 7.2 Q4.3 5.7 5.8 4.2 Z" fill="#8a7357"/>
+    <path d="M7.1 4.7 L11.8 8.7" fill="none" stroke="#dbc4a1" stroke-width=".85" stroke-linecap="round"/>
+  </g>
+</g>
 <g id="overhead-shot" display="none" aria-hidden="true">
   <rect width="640" height="468" fill="#f1eee7"/>
   <g transform="rotate(-16 320 234)" fill="none">
@@ -740,47 +598,45 @@ button.clubs-replay { border: 0; background: transparent; font-family: inherit; 
   <use data-aerial="shadow" href="#routine-club" opacity=".105"/>
   <use data-aerial="flight" href="#routine-club"/>
 </g>
-              </g>
             </svg>
-            <div class="copy">
-              <div class="caption" aria-hidden="false" data-start="0" data-poster="0.05">
-                <p class="term">강남 · 마곡 <span aria-hidden="true">/</span> 유아반 첫 수업</p>
-                <h2><span><b>놀이로 시작하는</b></span> <span><b>첫 리듬체조</b></span></h2>
-                <p class="lesson">유아반부터 선수 준비반까지, 플리에는 아이의 성장 속도에 맞춰 수업해요. 첫 수업에서는 놀이를 통해 음악의 박자를 느끼고 몸의 균형을 익혀요.</p>
-                <a class="story-jump" href="#class-path">반별 수업 보기</a>
-              </div>
-              <div class="caption" aria-hidden="true" data-start="0.179" data-poster="0.28">
-                <p class="term">기본기 · 초급반</p>
-                <h2><span><b>기구를 다루며</b></span> <span><b>자세를 배워요</b></span></h2>
-                <p class="lesson">볼을 다시 받을 때도 선생님은 아이의 손과 발을 함께 살펴요. 공이 손에 닿는 순간 무릎을 부드럽게 굽히고, 중심을 잡은 채 다음 동작으로 이어가는 연습을 해요.</p>
-                <a class="story-jump" href="#method">플리에 교육 철학</a>
-              </div>
-              <div class="caption" aria-hidden="true" data-start="0.368" data-poster="0.465">
-                <p class="term">작품 수업 · 중급반과 대회반</p>
-                <h2><span><b>배운 동작이</b></span> <span><b>한 작품이 돼요</b></span></h2>
-                <p class="lesson">중급반에서는 점프와 턴에 기구 동작을 연결해요. 대회반에서는 한 손에 곤봉을 두고 다른 곤봉을 던져 받는 순간까지 음악의 박자에 맞춰 한 작품으로 완성해요.</p>
-                <button type="button" class="story-jump clubs-replay" hidden>곤봉 던져 받기 재생</button>
-              </div>
-              <div class="caption" aria-hidden="true" data-start="0.705" data-poster="1">
-                <p class="term">보호자에게 도착한 성장 리포트</p>
-                <h2><span><b>수업에서 자란 모습,</b></span> <span><b>집에서도 함께 봐요</b></span></h2>
-                <p class="lesson">수업에서 익힌 동작과 선생님의 관찰을 월간 리포트에 담아요. 보호자는 아이의 움직임을 다시 보면서 이번 달에 달라진 점과 다음 연습 목표를 확인해요.</p>
-                <button type="button" class="open-report">받은 리포트 열기</button>
-              </div>
-            </div>
-          </div>
-          <div class="dock">
-            <div class="transport" hidden><button type="button" class="play"><span class="play-mark" aria-hidden="true"></span><span class="play-label">연기 재생</span></button><p class="cue">스크롤로 이어 보기</p></div>
-            <div class="timeline" role="group" aria-label="수업 이야기 선택" hidden>
-              <button type="button" aria-pressed="true">첫 수업</button>
-              <button type="button" aria-pressed="false">기본기</button>
-              <button type="button" aria-pressed="false">작품 수업</button>
-              <button type="button" aria-pressed="false">성장 리포트</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+<div class="copy">
+  <div class="captions">
+    <div class="caption" data-key="hoop" data-start="0" data-still=".15" aria-hidden="false">
+      <p class="term">후프 · 첫 수업</p>
+      <h2>구르는 후프에<br>발을 맞춰요</h2>
+      <p class="lesson">후프를 굴리고 한 걸음씩 따라가요. 고개를 들고도 균형을 잡을 수 있게 천천히 보폭을 맞춰요.</p>
+    </div>
+    <div class="caption" data-key="ball" data-start=".2533" data-still=".396" aria-hidden="true">
+      <p class="term">볼 · 기본기</p>
+      <h2>공이 손에 닿는<br>순간까지</h2>
+      <p class="lesson">시선으로 공을 끝까지 따라가요. 받을 때 손과 무릎을 함께 낮추며 부드러운 착지를 익혀요.</p>
+    </div>
+    <div class="caption" data-key="ribbon" data-start=".5215" data-still=".656" aria-hidden="true">
+      <p class="term">리본 · 표현</p>
+      <h2>손끝으로 그리는<br>음악의 박자</h2>
+      <p class="lesson">손목으로 작은 원을 그려요. 음악에 맞춰 팔을 펼치며 리본의 물결도 조금씩 넓혀 봐요.</p>
+    </div>
+    <div class="caption" data-key="clubs" data-start=".745" data-still=".882" aria-hidden="true">
+      <p class="term">곤봉 · 작품 수업</p>
+      <h2>던지고, 받고,<br>다음 박자로</h2>
+      <p class="lesson">한 손에는 곤봉을 남기고 다른 하나를 던져요. 돌아오는 손잡이를 잡고 다음 동작까지 이어 봐요.</p>
+    </div>
+  </div>
+  <a class="story-jump" href="#class-path">반별 수업 보기</a>
+</div>
+</div>
+<div class="dock" hidden>
+  <div class="timeline" role="group" aria-label="기구별 장면 선택">
+    <button type="button" id="hoop" aria-pressed="true" aria-controls="routine-film">후프</button>
+    <button type="button" id="ball" aria-pressed="false" aria-controls="routine-film">볼</button>
+    <button type="button" id="ribbon" aria-pressed="false" aria-controls="routine-film">리본</button>
+    <button type="button" id="clubs" aria-pressed="false" aria-controls="routine-film">곤봉</button>
+  </div>
+  <button type="button" class="play" aria-controls="routine-film"><span class="play-mark" aria-hidden="true"></span><span class="play-label">재생</span></button>
+</div>
+</div>
+</div>
+</section>
 <div class="academy-home">
   <section class="ah-section" id="class-path" aria-labelledby="ah-class-title">
     <div class="ah-wrap ah-split">
@@ -869,19 +725,6 @@ button.clubs-replay { border: 0; background: transparent; font-family: inherit; 
   </section>
 </div>
   </main>
-  <dialog class="report-dialog" aria-labelledby="report-title">
-    <div class="report-page">
-      <div class="report-head"><span>플리에 리듬체조 아카데미 · 예시</span><button type="button" data-close>닫기</button></div>
-      <h2 id="report-title">월간 성장 리포트</h2>
-      <svg class="record-art" viewBox="0 0 640 438" role="img" aria-label="후프 굴리기, 볼 던져 받기, 리본 나선, 곤봉 한 바퀴 던져 받기를 이어 보는 그림"><use href="#performer"/></svg>
-      <div class="record-controls"><span>이달의 연습 · 후프, 볼, 리본, 곤봉</span><button type="button" data-replay>동작 다시 보기</button></div>
-      <h3>선생님 코멘트</h3>
-      <p>구르는 후프를 따라 발을 옮기는 박자가 한결 고르게 맞았어요. 볼을 받을 때는 시선이 공을 끝까지 따라갔고, 손에 닿을 때 무릎을 부드럽게 굽혔어요.</p>
-      <h3>다음 수업에서는</h3>
-      <p>볼을 받은 다음 박자에 한 걸음을 더 이어 볼 거예요. 곤봉은 던진 손잡이가 다시 손바닥에 닿을 때까지 시선을 유지하는 연습을 할 거예요.</p>
-      <div class="original-reports"><span>기존 리포트 양식</span><a href="./assets/reports/sample-report-1.png" target="_blank" rel="noopener">체력 평가 예시</a><a href="./assets/reports/sample-report-2.png" target="_blank" rel="noopener">이달의 동작 예시</a></div>
-    </div>
-  </dialog>
   <script>
 // Normalized performance time. Each foot key is the contact point at the toe.
 // The operating hand is keyed in stage space so the prop can share its grip.
@@ -1271,22 +1114,15 @@ function clubsAt(time,pose) {
   return { heldGrip, heldAngle, tossGrip, tossAngle, tossCenter };
 }
 
-function apparatusAt(routineTime,pose) {
+function apparatusAt(routineTime,pose,key) {
   const time = Math.min(1,routineTime/clubsStart);
-  const hoopAlpha = 1-equipmentSmooth(.321,.34,time);
-  const ballAlpha = equipmentSmooth(.337,.35,time)*(1-equipmentSmooth(.685,.70,time));
-  const ribbonAlpha = equipmentSmooth(.697,.712,time)*(1-equipmentSmooth(.736,.751,routineTime));
-  const clubsAlpha = equipmentSmooth(.744,.758,routineTime);
-  return {
-    hoopAlpha, ballAlpha, ribbonAlpha, clubsAlpha,
-    clubs: clubsAlpha>0 ? clubsAt(routineTime,pose) : null,
-    hoop: hoopAlpha>0 ? hoopAt(time,pose.grip) : null,
-    ball: ballAlpha>0 ? ballAt(time,pose.grip) : null,
-    ribbon: ribbonAlpha>0 ? ribbonAt(time,pose) : null
-  };
+  if (key === 'hoop') return {hoop:hoopAt(time,pose.grip)};
+  if (key === 'ball') return {ball:ballAt(time,pose.grip)};
+  if (key === 'ribbon') return {ribbon:ribbonAt(time,pose)};
+  return {clubs:clubsAt(routineTime,pose)};
 }
 
-function renderApparatus(root,time,pose) {
+function renderApparatus(root,state) {
   let nodes = equipmentViews.get(root);
   if (!nodes) {
     nodes = {};
@@ -1295,11 +1131,10 @@ function renderApparatus(root,time,pose) {
     }
     equipmentViews.set(root,nodes);
   }
-  const state = apparatusAt(time,pose);
   for (const name of ['hoop','ball','ribbon','clubs']) {
-    const alpha = state[name+'Alpha'];
-    nodes[name].setAttribute('display',alpha>0 ? 'inline' : 'none');
-    nodes[name].setAttribute('opacity',alpha.toFixed(3));
+    const visible = Boolean(state[name]);
+    const show = visible ? 'inline' : 'none';
+    if (nodes[name].getAttribute('display') !== show) nodes[name].setAttribute('display', show);
   }
   if (state.hoop) {
     nodes.hoop.setAttribute('transform',state.hoop.transform);
@@ -1321,17 +1156,7 @@ function renderApparatus(root,time,pose) {
   }
 }
 
-const story = document.querySelector('.story');
-const stage = document.querySelector('.stage');
 const masthead = document.querySelector('.masthead');
-const chapters = [...document.querySelectorAll('.caption')].map(element => ({
-  element, start: Number(element.dataset.start), poster: Number(element.dataset.poster)
-}));
-const timeline = document.querySelector('.timeline');
-const buttons = [...timeline.querySelectorAll('button')];
-const transport = document.querySelector('.transport');
-const playButton = transport.querySelector('button');
-const playLabel = playButton.querySelector('.play-label');
 const menuToggle = masthead.querySelector('.nav-toggle');
 function setMenu(open) {
   masthead.dataset.open = String(open);
@@ -1342,11 +1167,7 @@ menuToggle.addEventListener('click',() => setMenu(menuToggle.getAttribute('aria-
 document.addEventListener('click',event => {
   const link = event.target.closest('a');
   if (link || !masthead.contains(event.target)) setMenu(false);
-  if (link && playing) stopPlayback();
-  if (link?.closest('.pose-trio') && link.hash === location.hash) {
-    event.preventDefault();
-    seekLinkedApparatus();
-  }
+
 });
 document.addEventListener('keydown',event => {
   if (event.key === 'Escape' && masthead.dataset.open === 'true') {
@@ -1355,13 +1176,7 @@ document.addEventListener('keydown',event => {
   }
 });
 matchMedia('(min-width: 941px)').addEventListener('change', () => setMenu(false));
-const cue = document.querySelector('.cue');
-const description = document.getElementById('pose-description');
-const illustration = document.querySelector('.art');
-const shortScreen = matchMedia('(max-height: 520px)');
-const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-const performer = document.getElementById('performer');
-const nodes = Object.fromEntries([...document.querySelectorAll('[data-shape]')].map(node => [node.dataset.shape, node]));
+
 const routineDescription = [
   ...[
   [0, '무릎을 굽히고 후프를 마루에 세우는 자세'],
@@ -1381,95 +1196,7 @@ const routineDescription = [
   [clubCatch, '회전해 돌아온 곤봉 손잡이를 잡고 무릎을 굽히는 자세'],
   [.97, '양손의 곤봉을 벌리며 인사하는 마무리 자세']
 ];
-const phone = document.querySelector('[data-panel="phone"]');
-const sheet = document.querySelector('[data-panel="sheet"]');
-const notice = document.querySelector('[data-panel="notice"]');
-const placement = document.getElementById('figure-placement');
-const signature = document.getElementById('stage-signature');
-const floor = document.querySelector('[data-panel="floor"]');
-const dialog = document.querySelector('.report-dialog');
-const openReport = document.querySelector('.open-report');
-const reducedPosters = [.09*clubsStart,.53*clubsStart,.886*clubsStart,.88,1];
-function stillRoutinePose(t) {
-  if (t < .34*clubsStart) return reducedPosters[0];
-  if (t < .70*clubsStart) return reducedPosters[1];
-  if (t < clubsStart) return reducedPosters[2];
-  return t < .975 ? reducedPosters[3] : 1;
-}
-const performanceEnd = .705;
-const clipDuration = 5200;
-// Keep the toss readable at the faster tempo. Times are milliseconds from play.
-const playbackCues = [
-  [0,0], [2100,.34*clubsStart*performanceEnd],
-  [2850,.43*clubsStart*performanceEnd], [3970,.62*clubsStart*performanceEnd],
-  [4450,.70*clubsStart*performanceEnd], [5600,.886*clubsStart*performanceEnd],
-  [6670,clubsStart*performanceEnd], [7780,clubRelease*performanceEnd],
-  [8830,clubCatch*performanceEnd], [9680,performanceEnd],
-  [10650,.835], [11750,.97], [12000,1]
-];
-const duration = playbackCues[playbackCues.length - 1][0];
-function mapPlayback(value, from, to) {
-  for (let i = 1; i < playbackCues.length; i++) {
-    const a = playbackCues[i - 1], b = playbackCues[i];
-    if (value <= b[from]) {
-      const t = Math.max(0, (value - a[from]) / (b[from] - a[from]));
-      return a[to] + t * (b[to] - a[to]);
-    }
-  }
-  return playbackCues[playbackCues.length - 1][to];
-}
 
-let clipStart = null;
-let arrived = false;
-let stageOnScreen = true;
-const stageObserver = new IntersectionObserver(([entry]) => {
-  stageOnScreen = entry.isIntersecting;
-  schedule();
-});
-stageObserver.observe(stage);
-const clamp01 = value => Math.min(1, Math.max(0,value));
-let activeChapter = -1;
-let previousPose = -1;
-let progress = 0;
-let playing = false;
-let playbackStart = 0;
-let playbackLimit = 1;
-let clubsStill = null;
-let frame = 0;
-let lastDescription = '';
-
-function setPlayLabel() {
-  const label = playing ? '일시 정지' : progress >= .999 ? '다시 재생' : '연기 재생';
-  if (label !== playLabel.textContent) playLabel.textContent = label;
-  playButton.dataset.playing = String(playing);
-}
-
-function easeRange(value, from, to) {
-  const t = clamp01((value - from) / (to - from));
-  return t * t * (3 - 2 * t);
-}
-function positionReport(value) {
-  const form = easeRange(value, performanceEnd, .835);
-  const receive = easeRange(value, .835, .97);
-  const x = mix(148,200,receive), y = mix(40,136,receive);
-  const scale = mix(1.15,.80,receive);
-  sheet.setAttribute('opacity', easeRange(value,performanceEnd,.79).toFixed(3));
-  sheet.setAttribute('transform','translate('+x+' '+y+') scale('+scale+')');
-  phone.setAttribute('opacity',receive.toFixed(3));
-  phone.setAttribute('transform','translate(0 '+ (13 * (1-receive)) +')');
-  notice.setAttribute('opacity',easeRange(value,.88,.975).toFixed(3));
-  // The original academy lettering moves from the backdrop onto the report.
-  const signatureX = mix(26, x + 18 * scale, form);
-  const signatureY = mix(53, y + 9 * scale, form);
-  signature.setAttribute('transform','translate('+signatureX+' '+signatureY+') scale('+mix(2.32,.155*scale,form)+')');
-  signature.setAttribute('opacity',mix(.19,1,form).toFixed(3));
-  const figureScale = mix(1,.32 * scale,form);
-  placement.setAttribute('transform','translate('+ (form*(x+47.6*scale)) +' '+ (form*(y+80*scale)) +') scale('+figureScale+')');
-  floor.setAttribute('opacity',1-form);
-}
-
-// Each cut follows the same performance clock, so scrubbing in either direction
-// selects the same framing. The report keeps a separate full-body view.
 const stageLens = document.getElementById('stage-lens');
 const overhead = document.getElementById('overhead-shot');
 const aerialParts = Object.fromEntries([...overhead.querySelectorAll('[data-aerial]')].map(node => [node.dataset.aerial, node]));
@@ -1491,215 +1218,371 @@ function drawOverhead(time, clubs) {
   aerialParts.flight.setAttribute('transform','translate(' + trackX + ' ' + trackY + ')' + clubPose);
   aerialParts.shadow.setAttribute('transform','translate(' + (trackX-36*height) + ' ' + (trackY+53*height) + ') rotate(' + angle + ') scale(.93) translate(' + (-clubMassOffset) + ' 0)');
 }
-function directCamera(time, pose, flat) {
-  let shot = 'wide';
-  let transform = '';
-  if (!flat) {
-    if (time >= .047 && time < .122) {
-      shot = 'floor';
-      transform = frameSubject(pose.center + 44, 334, 1.58, -3);
-    } else if (time >= .429 && time < .499) {
-      shot = 'ball-catch';
-      transform = frameSubject(pose.grip[0]-23, pose.grip[1]+10, 1.63, 3);
-    } else if (time >= .756 && time < .850) {
-      shot = 'wind-up';
-      transform = frameSubject(pose.center + 8, 252, 1.20);
-    } else if (time >= .850 && time < .904) {
-      shot = 'overhead';
-      drawOverhead(time, clubsAt(time, pose));
-    } else if (time >= .904 && time < .972) {
-      shot = 'hand';
-      transform = frameSubject(pose.grip[0]-17, pose.grip[1]+12, 2.05, -7);
+
+// Project the same keyed joints and equipment contacts through two low lenses.
+// x runs along the mat, y is the ordinary drawing's down direction, and z is
+// lateral depth. The rolling contact and the toss endpoints are derived
+// from the actual grips; scrubbing never invents a second movement.
+const roundFilmParts = Object.fromEntries([...document.querySelectorAll('[data-rc]')].map(node => [node.dataset.rc,node]));
+function roundLens(anchorX, range, yawDegrees, pitchDegrees, eyeHeight, focal, screenX, screenY) {
+  const yaw = radians(yawDegrees), pitch = radians(pitchDegrees);
+  const sy = Math.sin(yaw), cy = Math.cos(yaw), sp = Math.sin(pitch), cp = Math.cos(pitch);
+  return ([x,y],z) => {
+    const dx = x-anchorX;
+    const forward = range - dx*sy + z*cy;
+    const vertical = 406-y-eyeHeight;
+    const scale = focal/Math.max(45,forward*cp + vertical*sp);
+    return [screenX + scale*(dx*cy+z*sy),screenY-scale*(vertical*cp-forward*sp),scale];
+  };
+}
+function roundLine(points,close=false) {
+  return 'M'+points.map(p => pointText(p.slice(0,2))).join('L')+(close?'Z':'');
+}
+function roundLayerLimb(lens,joints,widths) {
+  const projected = joints.map(([p,z]) => lens(p,z));
+  return limb(projected.map(p=>p.slice(0,2)),widths.map((w,i)=>w*projected[i][2]));
+}
+function roundFilmFigure(t,pose,lens) {
+  const part=segment(choreography,t), tilt=channel(part,'tilt'), gaze=channel(part,'gaze');
+  const hip=pose.hip, shoulder=offset(hip,68,tilt-90);
+  const neck=offset(shoulder,13,tilt*.7-90), crown=offset(neck,16,gaze-85);
+  const rearArm=armJoints(offset(shoulder,5,tilt+180),channel(part,'freeArm'));
+  const activeArm=armToGrip(shoulder,pose.grip);
+  const rearLeg=legJoints(offset(hip,3,tilt+180),channel(part,'freeToe'));
+  const activeLeg=legJoints(hip,channel(part,'supportToe'));
+  function leg(points,sign) {
+    const [h,k,a,toe]=points;
+    return roundLayerLimb(lens,[[h,sign*7],[blend(h,k,.34),sign*9],[k,sign*14],
+      [blend(k,a,.32),sign*16],[a,sign*19],[blend(a,toe,.55),sign*20],[toe,sign*22]],
+      [13.1,12.3,7.6,8.4,3.9,4.1,.8]);
+  }
+  function arm(points,sign,handDepth) {
+    const [s,e,w,f]=points, palm=blend(w,f,.56);
+    return roundLayerLimb(lens,[[s,sign*11],[blend(s,e,.3),sign*14],[e,sign*23],
+      [blend(e,w,.33),sign*21],[w,handDepth],[palm,handDepth],[f,handDepth]],
+      [8.5,7.6,5,5.6,3,3.85,.9]);
+  }
+  const waist=blend(hip,shoulder,.36), ribs=blend(hip,shoulder,.74);
+  roundFilmParts.farLeg.setAttribute('d',leg(rearLeg,1));
+  roundFilmParts.leg.setAttribute('d',leg(activeLeg,-1));
+  roundFilmParts.farArm.setAttribute('d',arm(rearArm,1,21));
+  roundFilmParts.arm.setAttribute('d',arm(activeArm,-1,-18));
+  roundFilmParts.torso.setAttribute('d',roundLayerLimb(lens,
+    [[offset(hip,-9,tilt-90),0],[hip,0],[waist,0],[ribs,0],[shoulder,0],[neck,-1],[crown,-1]],
+    [6.9,16.4,12.2,16.9,14.8,5.4,5.9]));
+  const seam=[lens(offset(ribs,-10,tilt),-10),lens(waist,-13),lens(offset(waist,8,tilt),-9)];
+  roundFilmParts.seam.setAttribute('d','M'+pointText(seam[0].slice(0,2))+'Q'+pointText(seam[1].slice(0,2))+' '+pointText(seam[2].slice(0,2)));
+  roundFilmParts.seam.setAttribute('stroke-width',(2*seam[1][2]).toFixed(2));
+  const face=lens(crown,-2), nape=lens(neck,0);
+  const roll=90+Math.atan2(face[1]-nape[1],face[0]-nape[0])*180/Math.PI;
+  roundFilmParts.face.setAttribute('transform','translate('+pointText(face.slice(0,2))+') rotate('+roll.toFixed(2)+') scale('+face[2].toFixed(3)+' '+(.95*face[2]).toFixed(3)+')');
+}
+function roundHoopFloor(t,pose,hoop) {
+  const u=clamp01((t-.035)/.078);
+  const lens=roundLens(mix(257,274,u),375,40,14,12,688,294,231);
+  roundFilmFigure(t,pose,lens);
+  const c=hoop.center, radius=hoopRadius, contact=hoopContactAngle(pose.grip[1]);
+  const side=.86, depth=-Math.sqrt(1-side*side);
+  const lateralCenter=-18-depth*radius*Math.cos(contact);
+  function ring(theta) {
+    const co=Math.cos(theta), sn=Math.sin(theta);
+    return lens([c[0]+radius*side*co,c[1]+radius*sn],lateralCenter+depth*radius*co);
+  }
+  function arc(a,b,steps) {
+    return roundLine(Array.from({length:steps+1},(_,i)=>ring(mix(a,b,i/steps))));
+  }
+  roundFilmParts.hoop.setAttribute('d',arc(0,Math.PI*2,100)+'Z');
+  const rotation = radians((groundedHoopX(pose.grip)-groundedHoopX(routineGripAt(0)))*180/Math.PI/(radius*side)+18);
+  const wraps=[];
+  for(let i=0;i<3;i++) {
+    const start=rotation+i*Math.PI*2/3;
+    wraps.push(arc(start,start+.103,5),arc(start+.153,start+.178,3));
+  }
+  roundFilmParts.hoopTape.setAttribute('d',wraps.join(' '));
+  roundFilmParts.glint.setAttribute('d',arc(3.27,4.40,23)+' '+arc(4.71,5.12,11));
+  const floorMark = z=>roundLine([lens([85,406],z),lens([485,406],z)]);
+  roundFilmParts.floorMarks.setAttribute('d',floorMark(70)+' '+floorMark(72.4));
+  const contactPoint=ring(Math.PI/2);
+  roundFilmParts.ringShadow.setAttribute('d','M'+pointText([contactPoint[0]-26,contactPoint[1]+.6])+'q22 2 49 -.4');
+}
+function roundBallUnder(t,pose,ball) {
+  const local=t/clubsStart;
+  const flight=clamp01((local-.43)/(.62-.43));
+  const arc=4*flight*(1-flight);
+  const lens=roundLens(mix(290,339,flight),250,48,36,8,446,312,269);
+  roundFilmFigure(t,pose,lens);
+  const b=lens(ball,-18-38*arc);
+  roundFilmParts.ball.setAttribute('transform','translate('+pointText(b.slice(0,2))+') scale('+b[2].toFixed(3)+')');
+  roundFilmParts.matEdge.setAttribute('d',roundLine([lens([45,406],142),lens([295,406],142),lens([395,406],142)]));
+}
+
+function roundPropShot(t,pose,equipment) {
+  if (t>=.035 && t<.113 && equipment.hoop) {
+    roundHoopFloor(t,pose,equipment.hoop);
+    return {name:'hoop-floor',insert:'film-hoop-floor'};
+  }
+  if (t>=.139 && t<.207 && equipment.hoop) {
+    const ring=equipment.hoop.center;
+    return {name:'hoop-lift',transform:frameSubject(mix(pose.grip[0],ring[0],.2)-16,mix(pose.grip[1],ring[1],.24)+3,1.79,3)};
+  }
+  if (t>=.343 && t<.432 && equipment.ball) {
+    roundBallUnder(t,pose,equipment.ball);
+    return {name:'ball-under',insert:'film-ball-under'};
+  }
+  if (t>=.432 && t<.491 && equipment.ball) {
+    const anchor=blend(pose.grip,equipment.ball,.41);
+    return {name:'ball-catch',transform:frameSubject(anchor[0]-18,anchor[1]+12,1.89,-4)};
+  }
+  return null;
+}
+
+// A lens near the swivel looks back down the same turns visible in elevation.
+// Paint each half turn from tail to tip so successive coils occlude one another.
+function drawAxialRibbon(t, pose, equipment) {
+  const shot = document.getElementById('ribbon-axial-shot');
+  const coils = shot.querySelector('[data-ribbon-coils]');
+  const ferrule = shot.querySelector('[data-ribbon-ferrule]');
+  const time = t / clubsStart;
+  const [firstDirection, lastDirection, length, waveHeight] = ribbonPhrase(time);
+  const age = (time - .70) / .075 - .13;
+  const push = equipmentSmooth(.620, .700, t);
+  const tip = equipment.ribbon.swivel;
+  const origin = [522 + .30 * (tip[0] - 287) + 13 * push, 327 + .30 * (tip[1] - 157) + 9 * push];
+  const far = [91 + .17 * (lastDirection - 150), 117 + .14 * (firstDirection - 169)];
+  const lens = 2.32;
+  const magnification = 5.85 + .15 * push;
+  const samples = [], radii = [], faces = [];
+  const steps = 144;
+  for (let i = 0; i <= steps; i++) {
+    const u = i / steps;
+    const local = time - .012 * u;
+    const spiral = equipmentSmooth(.824, .866, local) * (1 - equipmentSmooth(.949, .993, local));
+    const release = equipmentSmooth(.945, .997, local);
+    const turns = u * (1.56 + .42 * u + 1.38 * spiral - .88 * release) + .064 * Math.sin(5.8 * u + .28 * age);
+    const phase = 2 * Math.PI * (age - turns);
+    const envelope = equipmentSmooth(.035 * release, .12 + .09 * release, u);
+    const amplitude = waveHeight * envelope * (1 - .23 * u) * (.92 + .14 * Math.sin(7.1 * u + age));
+    const transverse = amplitude * Math.sin(phase);
+    const depth = (2.4 + (31 - 5 * u) * spiral) * envelope * Math.cos(phase);
+    const axis = u * length / 310;
+    const perspective = 1 / (1 + lens * axis);
+    const travel = (1 + lens) * axis * perspective;
+    const x = equipmentMix(origin[0], far[0], travel) + magnification * perspective * (.92 * depth + .29 * transverse);
+    const y = equipmentMix(origin[1], far[1], travel) + magnification * perspective * (.17 * depth - .85 * transverse + 3.4 * u * u);
+    const twist = Math.cos(equipmentMix(phase * .72 - u * 1.22 + .45, phase - .31 + .18 * u, spiral));
+    const taper = (.28 + .72 * equipmentSmooth(0, .038, u)) * (1 - .27 * equipmentSmooth(.93, 1, u));
+    samples.push([x, y]);
+    radii.push((.49 + 3 * Math.abs(twist)) * taper * magnification * perspective * .76);
+    faces.push(twist >= 0);
+  }
+  const left = [], right = [];
+  for (let i = 0; i <= steps; i++) {
+    const before = samples[Math.max(0, i - 1)], after = samples[Math.min(steps, i + 1)];
+    const dx = after[0] - before[0], dy = after[1] - before[1];
+    const w = radii[i] / (Math.hypot(dx, dy) || 1);
+    left.push([samples[i][0] - dy * w, samples[i][1] + dx * w]);
+    right.push([samples[i][0] + dy * w, samples[i][1] - dx * w]);
+  }
+  let end = steps, visible = 0;
+  while (end > 0) {
+    let start = end - 1;
+    const face = faces[start];
+    while (start > 0 && faces[start - 1] === face) start--;
+    let layer = coils.children[visible++];
+    if (!layer) {
+      layer = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      for (let j = 0; j < 2; j++) layer.append(document.createElementNS(layer.namespaceURI, 'path'));
+      coils.append(layer);
+      layer.lastChild.setAttribute('fill', 'none');
+      layer.lastChild.setAttribute('stroke-linecap', 'round');
     }
+    layer.removeAttribute('display');
+    const surface = layer.firstChild, selvage = layer.lastChild;
+    surface.setAttribute('d', silkOutline(left, right, start, end));
+    surface.setAttribute('fill', face ? 'url(#ribbon-axial-face)' : 'url(#ribbon-axial-back)');
+    const edge = face ? left : right;
+    selvage.setAttribute('d', 'M' + edge.slice(start, end + 1).map(equipmentPoint).join('L'));
+    selvage.setAttribute('stroke', face ? '#d9b38a' : '#b39978');
+    selvage.setAttribute('stroke-width', (face ? 1.45 : .72) / (1 + lens * start / steps));
+    end = start;
   }
-  if (transform) stageLens.setAttribute('transform', transform);
-  else stageLens.removeAttribute('transform');
-  if (illustration.dataset.shot !== shot) {
-    illustration.dataset.shot = shot;
-    stageLens.setAttribute('opacity', shot === 'overhead' ? '0' : '1');
-    overhead.setAttribute('display', shot === 'overhead' ? 'inline' : 'none');
-    signature.style.visibility = ['floor','ball-catch','overhead','hand'].includes(shot) ? 'hidden' : '';
-  }
+  for (let i = visible; i < coils.childElementCount; i++) coils.children[i].setAttribute('display', 'none');
+  const wristAngle = Math.atan2(tip[1] - pose.grip[1], tip[0] - pose.grip[0]);
+  ferrule.setAttribute('transform', 'translate(' + equipmentPoint(origin) + ') rotate(' + (7 * Math.sin(wristAngle) - 2) + ')');
 }
 
-function draw(value, now = performance.now()) {
-  progress = clamp01(value);
-  const index = chapters.findLastIndex(chapter => progress >= chapter.start);
-  if (index !== activeChapter) {
-    chapters.forEach((chapter,i) => chapter.element.setAttribute('aria-hidden',String(i !== index)));
-    buttons.forEach((button,i) => button.setAttribute('aria-pressed',String(i === index)));
-    activeChapter = index;
+function ribbonShot(t, pose, equipment) {
+  if (t >= .557 && t < .600) {
+    const travel = equipmentSmooth(.557, .600, t);
+    const tip = equipment.ribbon.swivel, palm = pose.grip;
+    const x = equipmentMix(palm[0], tip[0], .64) - 9;
+    const y = equipmentMix(palm[1], tip[1], .64) - 1;
+    return { name: 'ribbon-hand', transform: frameSubject(x, y, 3.65 + .38 * travel, -5 + 3 * travel) };
   }
-  setPlayLabel();
-  positionReport(reduced.matches ? (index === 3 ? 1 : 0) : progress);
-  illustration.dataset.received = String(index === 3 && (progress >= .97 || reduced.matches));
-  const showingClip = dialog.open || (stageOnScreen && progress >= .97);
-  if (showingClip && !arrived && !reduced.matches) clipStart = now;
-  if (!showingClip) clipStart = null;
-  arrived = showingClip;
-  let poseTime = clamp01(progress / performanceEnd);
-  if (reduced.matches) {
-    const manualStill = clubsStill !== null && Math.abs(poseTime - clubsStill) < .003;
-    poseTime = manualStill ? clubsStill : stillRoutinePose(poseTime);
+  if (t >= .620 && t < .700) {
+    drawAxialRibbon(t, pose, equipment);
+    return { name: 'ribbon-axial', insert: 'ribbon-axial-shot' };
   }
-  if (showingClip && clipStart !== null) {
-    const t = clamp01((now - clipStart) / clipDuration);
-    poseTime = reduced.matches ? reducedPosters[Math.min(reducedPosters.length-1, Math.floor(t*reducedPosters.length))] : t;
-    if (t < 1 && !document.hidden) schedule();
-    else clipStart = null;
-  }
-  if (poseTime === previousPose) return;
-  previousPose = poseTime;
-  const paths = shapes(poseTime);
-  for (const name of ['farLeg','farArm','nearLeg','torso','seam','nearArm']) {
-    nodes[name].setAttribute('d', paths[name]);
-  }
-  renderApparatus(performer, poseTime, paths);
-  directCamera(poseTime, paths, reduced.matches || dialog.open || progress >= performanceEnd);
-  nodes.head.setAttribute('transform', paths.head);
-  nodes.shadow.setAttribute('rx', 80 - 36 * paths.altitude);
-  nodes.shadow.setAttribute('opacity', .22 - .13 * paths.altitude);
-  nodes.shadow.setAttribute('cx', paths.center);
-  const words = routineDescription.findLast(([time]) => poseTime >= time)[1];
-  if (words !== lastDescription) {
-    description.textContent = words;
-    lastDescription = words;
-  }
+  return null;
 }
 
-function scrollRange() { return Math.max(1,story.offsetHeight - stage.offsetHeight); }
-function storyStart() { return window.scrollY + story.getBoundingClientRect().top - masthead.offsetHeight; }
-function toScroll(value, behavior) {
-  window.scrollTo({top:storyStart() + scrollRange()*value, behavior});
-}
-function stopPlayback() {
-  playing = false;
-  setPlayLabel();
-}
-function update(now) {
-  frame = 0;
-  if (dialog.open) {
-    draw(1, now);
-    return;
+const story = document.querySelector('.story');
+const illustration = document.querySelector('.art');
+const performer = document.getElementById('performer');
+const description = document.getElementById('pose-description');
+const nodes = Object.fromEntries([...performer.querySelectorAll('[data-shape]')].map(node => [node.dataset.shape, node]));
+const captions = [...story.querySelectorAll('.caption')];
+const buttons = [...story.querySelectorAll('.timeline button')];
+const playButton = story.querySelector('.play');
+const playLabel = playButton.querySelector('.play-label');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const chapterMs = 3200;
+const chapters = captions.map(element => ({
+  key: element.dataset.key, start: Number(element.dataset.start), still: Number(element.dataset.still)
+}));
+const duration = chapters.length * chapterMs;
+const clamp01 = value => Math.max(0, Math.min(1, value));
+
+function clubShot(time, pose, equipment) {
+  if (time < .756 || time >= .972) return null;
+  if (time < .850) return {name:'wind-up', transform:frameSubject(pose.center+8, 252, 1.20)};
+  if (time < .904) {
+    drawOverhead(time, equipment.clubs);
+    return {name:'overhead', insert:'overhead-shot'};
   }
-  if (playing) {
-    const next = Math.min(playbackLimit, mapPlayback(Math.min(now - playbackStart, duration), 0, 1));
-    if (!shortScreen.matches) toScroll(next,'instant');
-    draw(next);
-    if (next < playbackLimit) schedule();
-    else stopPlayback();
-  } else if (!shortScreen.matches) {
-    draw((window.scrollY - storyStart()) / scrollRange());
+  return {name:'hand', transform:frameSubject(pose.grip[0]-17, pose.grip[1]+12, 2.05, -7)};
+}
+let activeInsert = null;
+function directCamera(time, pose, equipment, key) {
+  let shot = null;
+  if (!reduced.matches) {
+    if (key === 'clubs') shot = clubShot(time, pose, equipment);
+    else if (key === 'ribbon') shot = ribbonShot(time, pose, equipment);
+    else shot = roundPropShot(time, pose, equipment);
+  }
+  const name = shot?.name || 'wide';
+  if (illustration.dataset.shot !== name) {
+    illustration.dataset.shot = name;
+    if (activeInsert) activeInsert.setAttribute('display','none');
+    activeInsert = shot?.insert ? document.getElementById(shot.insert) : null;
+    if (activeInsert) activeInsert.setAttribute('display','inline');
+    stageLens.setAttribute('opacity',activeInsert ? '0' : '1');
+  }
+  if (shot?.transform) stageLens.setAttribute('transform',shot.transform);
+  else if (stageLens.hasAttribute('transform')) stageLens.removeAttribute('transform');
+}
+
+let playhead = 0;
+let activeIndex = -1;
+let playing = !reduced.matches;
+let onScreen = false;
+let frameId = 0;
+let lastTick = null;
+
+function paintFilm() {
+  const index = Math.floor(playhead / chapterMs);
+  const chapter = chapters[index];
+  const fraction = (playhead % chapterMs) / chapterMs;
+  const end = chapters[index+1]?.start ?? 1;
+  const time = reduced.matches && !playing ? chapter.still : mix(chapter.start, end, fraction);
+  if (index !== activeIndex) {
+    captions.forEach((el,i) => el.setAttribute('aria-hidden',String(i !== index)));
+    buttons.forEach((button,i) => {
+      button.setAttribute('aria-pressed',String(i === index));
+      button.style.removeProperty('--elapsed');
+    });
+    illustration.dataset.apparatusName = chapter.key;
+    activeIndex = index;
+  }
+  buttons[index].style.setProperty('--elapsed',fraction.toFixed(3));
+  const pose = shapes(time);
+  for (const key of ['farLeg','farArm','nearLeg','torso','seam','nearArm']) {
+    nodes[key].setAttribute('d',pose[key]);
+  }
+  nodes.head.setAttribute('transform',pose.head);
+  nodes.shadow.setAttribute('rx',80 - 36 * pose.altitude);
+  nodes.shadow.setAttribute('opacity',.22 - .13 * pose.altitude);
+  nodes.shadow.setAttribute('cx',pose.center);
+  const equipment = apparatusAt(time, pose, chapter.key);
+  renderApparatus(performer, equipment);
+  directCamera(time, pose, equipment, chapter.key);
+  const words = routineDescription.findLast(([start]) => time >= start)[1];
+  if (description.textContent !== words) description.textContent = words;
+}
+function tick(now) {
+  frameId = 0;
+  if (!playing || !onScreen || document.hidden) { lastTick = null; return; }
+  if (lastTick !== null) playhead = (playhead + now - lastTick) % duration;
+  lastTick = now;
+  paintFilm();
+  frameId = requestAnimationFrame(tick);
+}
+function syncClock() {
+  if (frameId) cancelAnimationFrame(frameId);
+  frameId = 0;
+  lastTick = null;
+  playButton.dataset.playing = String(playing);
+  playLabel.textContent = playing ? '일시정지' : '재생';
+  playButton.setAttribute('aria-label', playing ? '기구 연기 일시정지' : '기구 연기 재생');
+  if (playing && onScreen && !document.hidden) frameId = requestAnimationFrame(tick);
+}
+function showChapter(index) {
+  playhead = index * chapterMs;
+  playing = !reduced.matches;
+  paintFilm();
+  syncClock();
+}
+function followSceneLink() {
+  const index = chapters.findIndex(chapter => '#' + chapter.key === location.hash);
+  if (index < 0) return;
+  story.scrollIntoView({block:'start',behavior:'instant'});
+  showChapter(index);
+}
+buttons.forEach((button,index) => button.addEventListener('click', () => {
+  history.replaceState(history.state,'','#' + chapters[index].key);
+  showChapter(index);
+}));
+playButton.addEventListener('click', () => {
+  playing = !playing;
+  syncClock();
+});
+document.querySelector('.pose-trio').addEventListener('click',event => {
+  const link = event.target.closest('a');
+  if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  if (link.hash === location.hash) {
+    event.preventDefault();
+    followSceneLink();
+  }
+});
+window.addEventListener('hashchange',followSceneLink);
+window.addEventListener('pageshow',event => {
+  if (event.persisted) {
+    const box = illustration.getBoundingClientRect();
+    onScreen = box.bottom > 0 && box.top < innerHeight;
   } else {
-    draw(progress);
+    followSceneLink();
   }
-}
-function schedule() { if (!frame) frame = requestAnimationFrame(update); }
-
-function selectChapter(index) {
-  stopPlayback();
-  const value = chapters[index].poster;
-  if (shortScreen.matches) draw(value);
-  else toScroll(value, reduced.matches ? 'instant' : 'smooth');
-}
-buttons.forEach((button,i) => button.addEventListener('click',() => selectChapter(i)));
-function playFrom(start, end = 1) {
-  playbackLimit = end;
-  playbackStart = performance.now() - mapPlayback(start, 1, 0);
-  playing = true;
-  setPlayLabel();
-  schedule();
-}
-playButton.addEventListener('click',() => {
-  if (playing) { stopPlayback(); return; }
-  playFrom(progress >= .999 ? 0 : progress);
+  syncClock();
 });
-const clubsReplay = document.querySelector('.clubs-replay');
-const clubStillFrames = [.804, .882, .947];
-clubsReplay.hidden = false;
-clubsReplay.addEventListener('click', () => {
-  if (reduced.matches) {
-    stopPlayback();
-    clubsStill = clubStillFrames[(clubStillFrames.indexOf(clubsStill) + 1) % clubStillFrames.length];
-    const value = clubsStill * performanceEnd;
-    if (!shortScreen.matches) toScroll(value, 'instant');
-    draw(value);
-    return;
-  }
-  playFrom(clubsStart * performanceEnd, .985 * performanceEnd);
+window.addEventListener('pagehide',() => {
+  onScreen = false;
+  syncClock();
 });
-for (const event of ['wheel','touchstart','pointerdown']) {
-  window.addEventListener(event,e => {
-    if (playing && !playButton.contains(e.target)) stopPlayback();
-  },{passive:true});
-}
-window.addEventListener('keydown',e => {
-  if (playing && ['PageUp','PageDown','ArrowDown','ArrowUp','Home','End',' '].includes(e.key) && e.target !== playButton) stopPlayback();
+document.addEventListener('visibilitychange',syncClock);
+const stageObserver = new IntersectionObserver(([entry]) => {
+  onScreen = entry.isIntersecting;
+  syncClock();
+}, {threshold:0});
+stageObserver.observe(illustration);
+reduced.addEventListener('change',() => {
+  playing = !reduced.matches;
+  paintFilm();
+  syncClock();
 });
-document.addEventListener('visibilitychange',() => { if (document.hidden) stopPlayback(); });
-illustration.addEventListener('click',() => {
-  if (illustration.dataset.received === 'true') {
-    openReport.focus({preventScroll:true});
-    openReport.click();
-  }
-});
-const notebookReport = document.querySelector('[data-lesson-report]');
-let reportOpener = null;
-let progressBeforeReport = 0;
-function showReport(event) {
-  reportOpener = event.currentTarget;
-  progressBeforeReport = progress;
-  stopPlayback();
-  if (reportOpener === openReport && !shortScreen.matches) toScroll(1,'instant');
-  dialog.showModal();
-  clipStart = reduced.matches ? null : performance.now();
-  previousPose = -1;
-  draw(1);
-  schedule();
-}
-openReport.addEventListener('click', showReport);
-notebookReport.addEventListener('click', showReport);
-dialog.querySelector('[data-close]').addEventListener('click',() => dialog.close());
-dialog.querySelector('[data-replay]').addEventListener('click',() => {
-  clipStart = performance.now();
-  schedule();
-});
-dialog.addEventListener('close',() => {
-  clipStart = null;
-  previousPose = -1;
-  if (reportOpener === notebookReport) draw(progressBeforeReport);
-  reportOpener?.focus({preventScroll:true});
-  reportOpener = null;
-  schedule();
-});
-function syncLayout() {
-  clubsReplay.textContent = reduced.matches ? '곤봉 다음 자세 보기' : '곤봉 던져 받기 재생';
-  previousPose = -1;
-  cue.textContent = shortScreen.matches ? '장면 선택' : '스크롤로 이어 보기';
-  schedule();
-}
 document.documentElement.classList.add('enhanced');
-timeline.hidden = false;
-transport.hidden = false;
-window.addEventListener('scroll',schedule,{passive:true});
-window.addEventListener('resize',syncLayout);
-window.addEventListener('pageshow',syncLayout);
-// A direct link to an apparatus begins at its representative pose.
-function seekLinkedApparatus() {
-  const samples = new Map([['#hoop',.085*clubsStart],['#ball',.535*clubsStart],['#ribbon',.886*clubsStart],['#clubs',.88]]);
-  if (!samples.has(location.hash)) return;
-  stopPlayback();
-  const target = samples.get(location.hash) * performanceEnd;
-  if (shortScreen.matches) { toScroll(0, 'instant'); draw(target); }
-  else toScroll(target, 'instant');
-}
-window.addEventListener('hashchange', seekLinkedApparatus);
-window.addEventListener('pageshow', event => {
-  if (!event.persisted) requestAnimationFrame(seekLinkedApparatus);
-});
-
-reduced.addEventListener('change',syncLayout);
-syncLayout();
+story.querySelector('.dock').hidden = false;
+paintFilm();
+syncClock();
   </script>
   <script src="./content-config.js"></script>
   <script src="./content.js?v=20261127-home"></script>
