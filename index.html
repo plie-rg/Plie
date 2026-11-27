@@ -1893,6 +1893,13 @@ playButton.addEventListener('click', () => {
     history.replaceState(history.state,'','#routine');
   }
   playing = !playing;
+  if (playing) {
+    const box = illustration.getBoundingClientRect();
+    if (box.bottom <= masthead.getBoundingClientRect().bottom || box.top >= window.innerHeight) {
+      story.scrollIntoView({block:'start',behavior:'auto'});
+      updateVisibility();
+    }
+  }
   if (reduced.matches) {
     allowReducedPlayback = playing;
     try {
