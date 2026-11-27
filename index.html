@@ -133,6 +133,17 @@ h1,h2,p{margin:0}
   background: var(--paper);
 }
 .art:not([data-shot="wide"]) #stage-signature { opacity: 0; }
+.tile-edge { fill: none; stroke: #c9bba6; stroke-width: 2; opacity: var(--edge-opacity,1); pointer-events: none; }
+.tile-label { fill: #655542; font: 600 34px "Noto Sans KR","Malgun Gothic",sans-serif; opacity: var(--label-opacity,1); }
+.report-transcript { display: none; }
+.story-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 0 22px; }
+@media (max-width: 520px) {
+  .tile-label { font-size: 48px; }
+  .story[data-reading-sheet] .report-intro { display: none; }
+  .story[data-reading-sheet] .report-transcript { display: block; }
+  .report-transcript strong { color: var(--coffee); font-weight: 650; }
+  .story-actions { column-gap: 15px; }
+}
 .copy { min-width: 0; }
 .captions { display: grid; align-items: start; }
 .caption { grid-area: 1 / 1; }
@@ -453,8 +464,122 @@ h1,h2,p{margin:0}
         <div class="stage-inner">
           <div class="composition">
             <svg id="routine-film" class="art" viewBox="0 0 640 468" role="img" aria-labelledby="pose-description">
-              <title id="pose-description">무릎을 굽히고 세워 놓은 후프에 손을 얹는 자세</title>
-              <g id="stage-signature" aria-hidden="true" opacity=".095" transform="translate(26 53) scale(2.32)"><image href="./assets/home/plie-signature.svg" width="250" height="133"/></g>
+              <title id="pose-description">후프, 볼, 리본, 곤봉으로 연습하는 네 장면</title>
+<defs>
+<g id="montage-head-ink">
+  <path d="M-13 -5 Q-12 -18 0 -18 Q13 -18 14 -4 L17 1 Q18 3 14 4 Q13 16 5 17 Q-4 18 -9 11 Q-16 5 -13 -5Z" />
+  <circle cx="-13" cy="-11" r="6.4" />
+</g>
+
+<symbol id="montage-pose-hoop" viewBox="0 0 640 468">
+  <g transform="translate(320 222) scale(1.24) translate(-283 -258)">
+    <g transform="translate(388.19,186.21) rotate(-13.61) scale(0.69 1)">
+      <circle r="74" fill="none" stroke="url(#routine-hoop-alloy)" stroke-width="5.3" />
+      <g fill="none" transform="rotate(-28)">
+        <circle r="74" pathLength="360" stroke="#544737" stroke-width="5.5" stroke-dasharray="5.8 3 1.4 109.8" transform="rotate(18)" />
+        <circle r="74" pathLength="360" stroke="#c8ad7f" stroke-width="5.45" stroke-dasharray="2.2 117.8" transform="rotate(24)" />
+      </g>
+    </g>
+    <path fill="#786b59" d="M275.6,242.2l-4.6,0.2 -14.5,0.1 -5.7,0.9 -15.7,1.6 -9.4,1.3 -8.8,0.8 -8.5,0.5 -16.8,-8 -11.8,-2.4 -10.2,-2.3 -5,-0.9 -12.7,-3.7 -9.3,-2.2 -6.4,-1 -7.4,0.4 -4.2,1.4 -0.5,0.5 -0.2,1.2 0.9,0.9 2.8,1.7 7.8,2.2 6.5,-0.2 3.1,0.3 16.5,7.2 7.4,4 15.1,7.5 1.9,1.2 11,3 4.6,1.2 8.7,1.6 4.4,0.6 10.7,0.9 5.5,1.3 15.6,2.6 9.3,1.9 19,1.5Z" />
+    <path fill="#786b59" d="M293.2,182l-5.4,0.7 -14.4,1.2 -17.8,1.2 -1,-0.2 -2.3,-0.9 -0.7,-0.5 -4.6,-2.2 -16.3,-3.9 -6.9,-1.4 -7.5,-2.3 -3.6,0.6 -3,0.9 -0.4,0.3 -0.2,1.2 0.2,0.4 2.1,1.8 3.6,2.1 3.3,0 3.8,0.5 21.2,10 4,1.5 3.9,1.2 8.3,1.2 17.1,1.5 12.4,1.4 4,0.7Z" />
+    <path fill="#30271f" d="M264.4,259.9l4.8,18.4 1.1,2.3 7.7,21.4 2.3,5.3 0.6,2.2 3.6,10.1 1.1,3.6 -2.4,5.8 -4.9,10.6 -1.3,8.5 -2,10.4 -1,6.1 -0.2,2.2 -3.5,12.9 -0.7,3.9 -0.2,3.6 0.3,1.6 0.4,1.6 2.2,4.9 0.4,1.3 4.2,6.8 2.5,2.3 1,0.5 1.2,-0.4 0.2,-0.7 0.3,-2.7 -0.2,-2.5 -1.5,-6.6 -3.1,-4.7 -0.9,-1.7 -0.3,-1.1 1.3,-3.9 4.4,-10.3 0.7,-2 2.4,-4.6 4.2,-9.5 4.1,-8.8 1.1,-2 2.8,-11 1.4,-7.3 0.2,-4.9 -0.1,-2.4 -0.2,-2.4 -1.6,-9 -0.5,-3.9 -0.1,-5.6 -1.6,-22.7 0.1,-2.6 -1.7,-9.5 -1.4,-9.3Z" />
+    <path fill="#30271f" d="M280.4,266.1l2.4,-0.2 3.8,-1.3 2.7,-1.4 2.9,-1.9 0.3,-4.3 2.2,-13.1 1.2,-8.5 3.6,-6.7 5.1,-10.2 2.2,-3.9 2.8,-15.6 0.4,-3.7 -2.6,-10.6 -1.9,-5.4 0,-1.7 -0.6,-6.5 -1,-8.5 -10.5,1.5 1.8,10.5 0.5,4.6 -10,9.4 -7.9,17.1 -0.1,2.1 -2.5,21.3 -2.4,4.8 -6.9,15 -2.1,3.8 2.1,4.5 1.5,2.5 1.7,2 1.8,1.5Z" />
+    <path fill="none" stroke="#c8ad7f" stroke-width="2.9" stroke-linecap="round" d="M279.9,206.4 Q290.2,224 296.1,235.5" />
+    <path fill="#30271f" d="M297.7,200.5l0.6,-0.2 4.8,-0.5 8.2,-0.6 17.2,-0.3 3.3,-0.3 3,-0.4 2.6,-0.8 2.7,-1.5 1.8,-2.5 0.6,-2.4 -0.1,-3.7 -0.4,-3.8 0.1,-0.9 -0.4,-7 -0.1,-9.5 -0.4,-6.9 1.3,-7 -0.8,-3 -1.4,-3.1 -0.3,-0.3 -1.3,-0.1 -0.4,0.2 -2.1,3.4 -1,2.4 0.3,7.1 -0.5,1.6 -2.4,14.6 -1.4,7.2 0.4,3.8 0.9,4.1 0.9,-1.3 0.9,-0.5 -12.5,-1.4 -11.9,-1.8 -7.9,-0.9 -3.9,-0.7ZM340.3,154.6l-4,-5 -0.2,-0.6 0,-2.3 -1.3,-0.4 -1.2,1.6 -0.6,1.9 0.1,0.9 2.2,4 1.6,2.3Z" />
+    <use href="#montage-head-ink" fill="#30271f" transform="translate(298.6,163.4) rotate(-12.0)" />
+  </g>
+</symbol>
+
+<symbol id="montage-pose-ball" viewBox="0 0 640 468">
+  <g transform="translate(320 222) scale(1.59) translate(-321.5 -128)">
+    <g transform="translate(371.08,48.77)">
+      <circle r="13.3" fill="url(#routine-ball-surface)" />
+      <path d="M-8.2 -5.5 Q-6 -8.6 -2.9 -8.9" stroke="#e3cfab" opacity=".68" stroke-width="1.1" fill="none" stroke-linecap="round" />
+    </g>
+    <path fill="#786b59" d="M319.6,193l-18.8,2.8 -5.6,1.6 -22,5.4 -2.4,0.8 -17.4,3.5 -18.4,-4.1 -8.6,0.3 -13.9,0 -5.1,0.3 -13.2,-0.7 -5,-0.1 -9.9,-2.3 -5.7,0.1 -2.8,0.3 -1.7,0.5 -1.8,0.8 -0.2,0.2 -0.2,1.2 1.2,1.2 3,1.8 7.1,2.2 10.2,0.5 4.9,1.1 13,2.3 8.1,2.3 13.6,3.2 5,1.5 16,0.6 4.3,-0.2 8.4,0.2 10.8,-0.4 5.6,0.5 19.5,0.7 5.8,0.5 19,-1Z" />
+    <path fill="#786b59" d="M322.9,130.4l-3.9,1 -12.4,2.6 -20.9,4 -3,-0.3 -6.6,-1.4 -23.7,0 -7.8,-0.5 -3.5,1.4 -2.7,1.5 -0.3,0.4 0.1,1.3 0.8,0.6 2.3,1.1 3.6,1.1 4,-0.9 3,-0.2 3.9,1 12.1,2.4 7,1.6 6.7,0.6 12.7,0 16.5,-0.6 12.3,0 1.5,0.2Z" />
+    <path fill="#30271f" d="M327,220.6l6.6,-1.9 11.8,-3 5.3,-2.3 18.3,-6.7 5.3,-2.2 10.4,-3.6 6.1,-1.9 9.3,1.7 9,1.9 2.4,-0.3 16.8,-0.6 8.4,-0.6 13.2,0.4 8.1,-0.1 7.9,-0.6 7,-2.2 3,-1.8 1,-0.9 0.2,-0.3 -0.2,-1.2 -2,-1 -2.8,-0.7 -7.5,-0.2 -5.1,1.5 -4.3,0.8 -17.7,-2.9 -2.2,-0.6 -22.5,-4.8 -2.2,-0.7 -1.9,0.1 -11.8,-0.3 -4.7,0.2 -2.1,0.3 -4.3,0.1 -15.1,2.3 -2.4,-0.1 -6.9,0.4 -15.8,1.3 -5.8,0.2 -16.1,2.8 -2.7,0.3Z" />
+    <path fill="#30271f" d="M328.4,215.3l2.3,-0.7 3.4,-2.1 2.3,-2 2.4,-2.5 -0.4,-1.8 -0.5,-5.5 -1,-16.3 -0.3,-2.4 2,-7.4 2,-8.5 2,-6.9 -0.9,-15.7 -0.4,-3.5 -1.5,-2.8 -3.7,-8.3 -1.8,-3.2 -0.5,-3.7 -2.6,-12.6 -10.3,2.3 3.1,12.2 0.5,2.8 -3.5,4.5 -4.8,7.1 -1.3,5.5 -2.6,13.3 2.7,23.4 -1.9,8.3 -2,10.1 -1.9,7.1 2,2.7 2,2.3 3.1,2.6 2.2,1Z" />
+    <path fill="none" stroke="#c8ad7f" stroke-width="2.9" stroke-linecap="round" d="M314.4,157.3 Q328.4,172.1 336.8,182" />
+    <path fill="#30271f" d="M331.6,147.2l2.4,-1.4 9.9,-4.8 8.8,-3.6 9.7,-4.3 4.6,-2.7 1.9,-1.4 1.4,-1.6 1.1,-1.7 0.7,-1.6 1,-3.7 0.7,-1.6 0.4,-1.7 5.7,-16.8 1.1,-3.9 2.3,-4.2 1.3,-1.9 0.2,-4.3 -0.2,-2 -0.3,-0.7 -1.1,-0.5 -0.7,0.3 -2.2,1.6 -2.5,2.6 -2.1,6.8 -2.2,3.4 -6,10.8 -3.8,6.3 -0.9,3.3 -0.5,3.6 -0.3,0.7 -13.2,3.6 -13,3 -6,1.6 -3.9,0.8ZM381.6,91.8l-1.5,-4.5 -0.3,-1.4 -0.2,-0.2 0.1,-1 0.7,-1.8 -1.1,-0.8 -2.1,1.6 -0.4,0.5 -0.6,1.4 0.1,1.7 1.3,5.6Z" />
+    <use href="#montage-head-ink" fill="#30271f" transform="translate(326.1,110.5) rotate(-17.0)" />
+  </g>
+</symbol>
+
+<symbol id="montage-pose-ribbon" viewBox="0 0 640 468">
+  <g transform="translate(320 222) scale(1.42) translate(-302 -286.5)">
+    <g>
+      <path fill="#705736" d="M472.3,227.3l-2.7,-0.7 -6,-5 -4.7,-3.2 -6.2,-2.5 -7.5,-1.5 -8.3,-0.1 -8.5,1.6 -8.1,3.3 -6.9,4.8 -5.2,5.9 -3,6.4 -0.6,6 1.2,4.9 2.1,3.8 2.8,2.7 3.2,1.5 3.2,0.8 3.3,0.5 3.5,-0.5 3.4,-1.6 3,-2.7 2.1,-3.7 1.2,-4.3 0.2,-4.7 -0.9,-4.9 -2.1,-4.9 -3.2,-4.7 -4.2,-4.3 -5.2,-3.9 -6,-3.3 -6.8,-2.7 -7.4,-2 -7.8,-1.2 -8.1,-0.5 -8.3,0.2 -8.4,0 -8.4,0.7 -8.3,1.4 -8,2.1 -7.6,2.8 -7,3.4 -6.2,3.9 -5.5,4.2 -4.6,4.5 -3.6,4.8 -2.6,4.9 -1.5,4.8 -0.4,4.6 0.6,4.2 1.5,3.6 2.2,2.7 2.7,1.8 2.9,0.8 2.8,0.3 2.9,0 2.9,-1.1 2.7,-2.2 2,-3.2 1.1,-4 0,-4.7 -1.2,-5 -2.4,-5.2 -3.7,-5.1 -4.9,-4.8 -6,-4.3 -7,-3.6 -7.8,-2.8 -8.5,-1.8 -8.9,-0.7 -9.1,0.5 -9.1,1.1 -9.1,1.7 -8.8,2.9 -8.2,4.1 -7.4,5.2 -6.2,6.2 -4.9,6.8 -3.5,7.2 -1.9,7.3 -0.3,7 1.2,6.4 2.5,5.3 3.6,3.9 4.2,2.2 4.2,0.5 3.9,-0.6 3.9,-1.5 3.4,-3.2 2.3,-4.7 0.8,-5.7 -0.9,-6.3 -2.8,-6.4 -4.6,-6 -6.2,-5.1 -7.6,-3.9 -8.7,-2.4 -9.4,-0.8 -9.7,0.9 -9.6,2.6 -9.5,3.1 -9.2,4.2 -8.3,5.6 -7,6.6 -5.5,7.3 -3.8,7.5 -2,7.4 -0.3,6.5 4.9,0.3 0.5,-5.9 1.9,-6.3 3.3,-6.7 4.7,-6.8 6,-6.6 7.2,-6 8.2,-5.2 9.1,-3.6 9.5,-1.1 9.2,0.4 8.4,1.7 7.5,2.9 6.3,3.8 5,4.4 3.7,4.8 2.4,4.8 1.2,4.6 0.1,4.2 -0.8,3.7 -1.7,3 -2.6,2.2 -3.3,0.3 -3,-1.5 -2.5,-2.5 -1.9,-3.4 -1.3,-4.3 -0.4,-5.1 0.5,-5.7 1.6,-6.1 2.8,-6.3 4,-6.2 5.1,-5.9 6.2,-5.4 7.2,-4.7 8,-3.8 8.6,-2.8 8.9,-1 8.8,0.7 8.4,1.7 7.7,2.6 6.9,3.3 6,3.8 5,4.1 4,4.3 3,4.2 2.1,4 1.2,3.7 0.4,3.2 -0.2,2.8 -0.7,2.3 -1.2,1.9 -1.7,1.5 -2.1,0.9 -2.3,-0.4 -1.9,-1.4 -1.4,-1.9 -0.9,-2.3 -0.4,-2.6 0.1,-3 0.8,-3.3 1.5,-3.6 2.2,-3.8 3.1,-4 3.9,-4.1 4.8,-4 5.5,-3.9 6.2,-3.7 6.9,-3.3 7.4,-2.8 7.8,-2.2 8.1,-1.6 8.2,-0.9 8.1,0.8 7.8,1.4 7.3,2.1 6.7,2.6 5.9,3.1 5.1,3.4 4.2,3.7 3.3,3.8 2.4,3.8 1.6,3.7 0.8,3.5 0.2,3.3 -0.4,3.1 -0.9,2.7 -1.5,2.2 -2,1.8 -2.4,1.3 -2.8,0.6 -2.7,-0.9 -2.1,-2 -1.5,-2.6 -0.9,-3.2 -0.2,-3.6 0.9,-4.1 2.7,-4.5 4.4,-4.5 5.8,-3.9 6.8,-2.9 7.2,-1.6 7.1,-0.3 6.6,0.8 5.8,1.5 12.3,4.4 2.8,0.5Z" />
+      <path fill="#a06243" d="M469.6,226.6l-6,-5 -4.7,-3.2 -6.2,-2.5 -7.5,-1.5 -8.3,-0.1 -8.5,1.6 -8.1,3.3 -6.9,4.8 -5.2,5.9 -3,6.4 -0.6,6 1.2,4.9 2.1,3.8 2.8,2.7 3.2,1.5 3.2,0.8 0.2,-1.4 -2.7,-0.9 -2.1,-2 -1.5,-2.6 -0.9,-3.2 -0.2,-3.6 0.9,-4.1 2.7,-4.5 4.4,-4.5 5.8,-3.9 6.8,-2.9 7.2,-1.6 7.1,-0.3 6.6,0.8 5.8,1.5 12.3,4.4ZM365.3,206.7l-8.4,0.7 -8.3,1.4 -8,2.1 -7.6,2.8 -7,3.4 -6.2,3.9 -5.5,4.2 -4.6,4.5 -3.6,4.8 -2.6,4.9 -1.5,4.8 -0.4,4.6 0.6,4.2 1.5,3.6 2.2,2.7 2.7,1.8 2.9,0.8 2.8,0.3 0,-1.4 -2.3,-0.4 -1.9,-1.4 -1.4,-1.9 -0.9,-2.3 -0.4,-2.6 0.1,-3 0.8,-3.3 1.5,-3.6 2.2,-3.8 3.1,-4 3.9,-4.1 4.8,-4 5.5,-3.9 6.2,-3.7 6.9,-3.3 7.4,-2.8 7.8,-2.2 8.1,-1.6ZM257.2,215.3l-9.1,1.7 -8.8,2.9 -8.2,4.1 -7.4,5.2 -6.2,6.2 -4.9,6.8 -3.5,7.2 -1.9,7.3 -0.3,7 1.2,6.4 2.5,5.3 3.6,3.9 4.2,2.2 4.2,0.5 3.9,-0.6 -0.5,-1.5 -3.3,0.3 -3,-1.5 -2.5,-2.5 -1.9,-3.4 -1.3,-4.3 -0.4,-5.1 0.5,-5.7 1.6,-6.1 2.8,-6.3 4,-6.2 5.1,-5.9 6.2,-5.4 7.2,-4.7 8,-3.8 8.6,-2.8ZM167.9,242.4l-9.2,4.2 -8.3,5.6 -7,6.6 -5.5,7.3 -3.8,7.5 -2,7.4 -0.3,6.5 4.9,0.3 0.5,-5.9 1.9,-6.3 3.3,-6.7 4.7,-6.8 6,-6.6 7.2,-6 8.2,-5.2Z" />
+      <path fill="none" stroke="#c8ad7f" stroke-width=".65" opacity=".82" d="M469.6,226.6l-6,-5 -4.7,-3.2 -6.2,-2.5 -7.5,-1.5 -8.3,-0.1 -8.5,1.6 -8.1,3.3 -6.9,4.8 -5.2,5.9 -3,6.4 -0.6,6 1.2,4.9 2.1,3.8 2.8,2.7 3.2,1.5 3.2,0.8M365.3,206.7l-8.4,0.7 -8.3,1.4 -8,2.1 -7.6,2.8 -7,3.4 -6.2,3.9 -5.5,4.2 -4.6,4.5 -3.6,4.8 -2.6,4.9 -1.5,4.8 -0.4,4.6 0.6,4.2 1.5,3.6 2.2,2.7 2.7,1.8 2.9,0.8 2.8,0.3M257.2,215.3l-9.1,1.7 -8.8,2.9 -8.2,4.1 -7.4,5.2 -6.2,6.2 -4.9,6.8 -3.5,7.2 -1.9,7.3 -0.3,7 1.2,6.4 2.5,5.3 3.6,3.9 4.2,2.2 4.2,0.5 3.9,-0.6M167.9,242.4l-9.2,4.2 -8.3,5.6 -7,6.6 -5.5,7.3 -3.8,7.5 -2,7.4 -0.3,6.5" />
+      <path stroke="#69543c" stroke-width="2.2" stroke-linecap="round" fill="none" d="M436.23,226.46L472.22,227.5" />
+      <path stroke="#a86f52" stroke-width="3.2" stroke-linecap="round" fill="none" d="M436.23,226.46L442.71,226.64" />
+      <circle r="1.6" fill="#705a3d" cx="472.22" cy="227.5" />
+    </g>
+    <path fill="#786b59" d="M343.1,262.8l-17.7,7.2 -5,2.9 -17.3,8.9 -18.5,10.2 0.4,0.2 0.4,-0.1 -2.8,-3.3 -7.5,-9.6 -2.1,-1.3 -16.3,-11.7 -4.3,-2.8 -10.1,-8.7 -1.7,-1.3 -3,-1.9 -1.5,-0.8 -3.1,-1 -7.4,-0.9 -7.2,0.2 -3.6,1.2 -0.6,0.4 -0.2,1.3 0.8,0.8 2.9,1.9 6.8,2.2 0.9,0.2 6.6,-0.2 2.2,0.4 4.4,4.5 7.5,8.4 7.5,9.3 6.8,7.9 3.1,4.1 4.8,4.1 3.8,3.6 4.4,3.4 2.5,1.4 3.1,1 3.3,0.4 2.9,-0.2 2.6,-0.6 9.2,-3.3 3.6,-1.1 5.6,-0.8 15.4,-3.2 6.8,-1.3 2.6,-0.3 18.2,-5.5Z" />
+    <path fill="#786b59" d="M370.7,203.8l-0.6,0.3 -3.2,0.8 -15.5,3.5 -17.6,3.6 -2.1,-0.1 -7.4,-1.8 -1.8,0.1 -14.9,-0.6 -7,0 -3.6,-0.4 -3.3,-0.1 -0.9,-0.2 -3.5,1.3 -2.7,1.5 -0.3,0.4 0,1.3 1.1,0.8 1.6,0.8 4,1.3 3.2,-0.6 3.8,-0.3 6.6,1.7 9.3,2 6.9,1.8 5.5,0.7 2.7,0.2 3.3,-0.2 4.9,0.1 19.7,-0.9 6.9,-0.2 7,0.1Z" />
+    <path fill="#30271f" d="M338.7,284.4l10.9,15.7 3.9,4.2 10.1,12.2 15.9,18.2 0.4,0.4 0.2,-0.4 -0.2,-0.3 -10.2,13 -1.8,5 -6.6,15.9 -1.7,4.8 -6.4,12.1 -1.6,3.8 -0.3,2.1 0.3,2.3 1,1.8 1.1,1.4 2.5,2.1 3,2.2 0.3,0.4 6.1,3.9 3.3,1.1 1.7,0.2 0.8,-1 0,-0.7 -0.5,-1.4 -1.3,-2.6 -2.9,-3.7 -1.9,-2.2 -6.8,-3.9 -0.1,0.5 0.3,-0.2 2.6,-4.1 6.8,-9.5 5.2,-6.6 8.2,-11.2 3.2,-4 6.8,-12.7 1,-2.5 0.8,-2.8 0.3,-3.2 -0.3,-3.3 -0.9,-2.7 -1.1,-2.4 -7.1,-11.6 -2,-5.3 -4.9,-10.7 -5.2,-12.4 -9.4,-16.6Z" />
+    <path fill="#30271f" d="M352,286.3l2.4,0 2.6,-0.5 4.1,-1.5 3.1,-1.6 0.2,-1.9 5.9,-23.5 10.3,-16.1 2.6,-3.6 4.2,-15.3 0.8,-3.9 -0.5,-3.7 -1.2,-5.5 -1.9,-6.4 4,-15.6 -10.3,-2.3 -3.2,15.6 -8.3,7.8 -2.3,1.6 -1.6,2.5 -7.8,13.6 -1.3,7 -2.6,11.2 -0.9,4.8 -2.8,4.5 -6.7,11.7 -4,6.2 1,3.2 1.2,2.9 2.1,3.4 1.7,1.6Z" />
+    <path fill="none" stroke="#c8ad7f" stroke-width="2.9" stroke-linecap="round" d="M357.1,226.8 Q365.7,245.4 370.5,257.3" />
+    <path fill="#30271f" d="M369.3,218.9l2.8,3 6.2,7.4 8,10.9 4.4,5.4 2,2.2 2.2,1.7 2.7,1.3 2.9,0.2 2.3,-0.7 1.8,-1 3.5,-2.7 18,-11.2 3.3,-2.3 6.7,-2.5 2.2,-2.2 1.5,-2.1 0.6,-1.2 -0.6,-1.1 -1,-0.3 -2.4,-0.1 -3.6,0.4 -1.8,1.4 -4.1,2.5 -9.5,3.4 -8.6,3.4 -4.2,1.4 -1.7,1.1 -4.4,4 1.4,0.1 0.7,0.4 -4.5,-7.9 -11,-20.8 -1.7,-3.6ZM432.9,229.9l2.4,-6.2 0.6,-0.5 1.7,-0.9 -0.3,-1.3 -0.2,-0.1 -1.8,-0.1 -1.3,0.2 -1.4,0.7 -1.4,2.2 -2.1,4.3Z" />
+    <use href="#montage-head-ink" fill="#30271f" transform="translate(383.4,186) rotate(7.8)" />
+  </g>
+</symbol>
+
+<symbol id="montage-pose-clubs" viewBox="0 0 640 468">
+  <g transform="translate(320 222) scale(1.055) translate(-356.5 -225)">
+    <g>
+      <use href="#routine-club" transform="translate(291.94,190.66) rotate(203.44)" />
+      <use href="#routine-club" transform="translate(467.88,51.48) rotate(-202.97)" />
+    </g>
+    <path fill="#786b59" d="M366.1,259.6l8.2,17.3 3.1,4.8 9.9,16.8 3.2,4.9 7.9,13.7 2.6,-5.1 4.2,-1.5 0,-0.2 -1.2,-0.8 -13.2,-8.1 -5.1,-1.3 -13.3,-4.2 -8.1,-2.2 -12.9,-5.5 -3.9,-1.1 -2.3,0 -2.7,1.8 -0.9,2.2 -0.1,1.7 0.8,8.1 0.8,3.5 1.1,4.2 1.8,3.3 0.6,0.5 1.2,-0.1 0.3,-0.2 0.8,-1.7 1.1,-3.5 0.6,-6.8 -2.1,-8.1 -0.3,0.6 -2.3,1.2 14.6,8.2 1.9,1.4 17.1,10.4 4.3,2.9 1.8,0.6 10,4.3 5,1.7 2.8,0.5 5.8,-1.7 2.8,-6 -0.4,-3 -0.7,-2.4 -1.8,-4.8 -2.1,-4.9 -1.4,-4.1 -2.1,-9.1 -4.8,-18.4 -0.4,-2.5 -6.5,-17.9Z" />
+    <path fill="#786b59" d="M370.6,178.3l-3.7,1.5 -7.5,2.4 -4.6,1.7 -20,6.4 -2.5,-0.2 -6.5,-1.8 -7.2,-0.1 -12.4,-0.6 -4.2,0.1 -7.8,-0.7 -3,1 -3.1,1.7 -0.4,0.3 0,1.3 0.4,0.4 2.3,1.3 3.4,1.2 0.6,0.1 4.9,-0.8 2.2,0 6.5,1.7 12.1,2.7 4.1,1.2 6.8,1 3.2,0 6.9,-0.7 16.9,-2.7 13.7,-1.7 2.7,-0.1ZM297.1,189l-5,4.4 -0.9,0.3 -1.9,0.1 -0.3,1.3 0.4,0.4 1.9,0.9 1.4,0.2 0.8,-0.1 2.3,-1.3 3.9,-2.9Z" />
+    <path fill="#30271f" d="M368.3,256.6l4.3,18.6 2.1,5.3 4.9,15.1 3.9,11 2.6,8.4 1.6,6 -1.1,4.6 -3.9,13.2 0.1,2.4 -0.9,22.9 0.1,2.3 -1.6,13.2 -0.2,5.5 0.6,4.7 2,6.3 3.7,7 2.3,2.5 1,0.6 1.2,-0.4 0.2,-0.3 0.6,-3.6 -0.2,-2.8 -1,-5.8 -3,-5.8 -0.8,-2.4 2,-8.5 2.3,-8.7 2.6,-8 3.9,-13.4 1.7,-4.9 1.5,-16.1 0,-6.7 -0.2,-4.5 -1.6,-12.9 -0.1,-9.4 -0.8,-15.8 0.1,-5.7 -2.6,-18.9Z" />
+    <path fill="#30271f" d="M387.5,261.8l2.1,-1.1 3.1,-2.5 2,-2.3 2,-2.8 -1.2,-4.2 -3.2,-16.1 -1.3,-5.2 0.7,-4.8 1.5,-14.2 0.7,-4.4 -3.8,-18.6 -0.9,-1 -1.8,-2.7 -3.6,-6.6 -2.2,-3.2 -1,-3.6 -4.8,-12.2 -9.8,4.2 4.5,9.6 1.6,4.3 -3.9,6 -3.3,6.5 -0.4,3.6 -0.9,15.7 1.9,6.9 3.3,13.7 0.7,2.2 -0.6,5.3 -1.1,16.5 -0.6,4.3 1.1,1.3 3.5,3.1 2.3,1.6 3.4,1.3Z" />
+    <path fill="none" stroke="#c8ad7f" stroke-width="2.9" stroke-linecap="round" d="M365.8,206.1 Q381.6,219 391.2,227.6" />
+    <path fill="#30271f" d="M377.8,194.7l13.6,-2.1 17.2,-1.4 3.3,-0.5 2.9,-0.6 2.6,-1 2.7,-2.1 1.3,-3.1 -0.1,-2.6 -0.5,-1.9 -2.2,-5.4 -6.3,-19.3 -1.4,-3.8 -0.6,-4 -0.2,-3 -1.9,-3 -2,-2.3 -0.4,-0.2 -1.3,0.3 -0.3,0.6 -0.8,2.6 -0.5,3.6 0.9,2.1 1.4,4.6 0.3,4 2,15.2 0.4,4.4 0.6,1.9 0.8,1.7 2.2,4 0,-0.6 0.8,-1.6 1.2,-0.9 -0.4,-0.2 -5,-0.1 -10.6,-0.6 -8.5,-0.8 -7.9,-0.4 -4,-0.4Z" />
+    <use href="#montage-head-ink" fill="#30271f" transform="translate(370.9,158.4) rotate(-26.8)" />
+  </g>
+</symbol>
+</defs>
+<g id="growth-report">
+<g id="growth-sheet" opacity="0" aria-hidden="true" pointer-events="none">
+  <defs>
+    <linearGradient id="growth-sheet-paper" x1="0" y1="0" x2=".83" y2="1">
+      <stop stop-color="#fffdf8"/>
+      <stop offset="1" stop-color="#fcf8ef"/>
+    </linearGradient>
+  </defs>
+  <rect x="27" y="15" width="589" height="440" rx="2.5" fill="#76654e" opacity=".12"/>
+  <rect x="23" y="10" width="590" height="440" rx="2.5" fill="url(#growth-sheet-paper)" stroke="#c5b8a5" stroke-width="1.35"/>
+  <path d="M52 77H584M52 331H584" fill="none" stroke="#cdbfaa" stroke-width="1.25"/>
+  <image x="52" y="22" width="69" height="41" href="./assets/home/plie-signature.svg"/>
+  <path d="M136 31V59" fill="none" stroke="#bdae93" stroke-width="1.4"/>
+  <text x="151" y="58" fill="#352b22" font-family="'Noto Serif KR','Nanum Myeongjo','Batang','AppleMyungjo',serif" font-size="31" font-weight="700" letter-spacing="-1.3">월간 성장 리포트</text>
+  <text x="583" y="55" text-anchor="end" fill="#6a5946" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" font-size="20" font-weight="500" letter-spacing="-.4">수업 기록 예시</text>
+  <rect x="164.5" y="88.5" width="311" height="228.225" fill="#e1d7c8"/>
+  <rect id="growth-window" x="166" y="90" width="308" height="225.225" fill="#f1eee7"/>
+  <g font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif" letter-spacing="-.65">
+    <g fill="#715b43" font-size="21" font-weight="700">
+      <text x="53" y="371">수업 관찰</text>
+      <text x="53" y="418">다음 연습</text>
+    </g>
+    <path d="M53 388H583" fill="none" stroke="#dfd6c6"/>
+    <g fill="#322920" font-size="22.5" font-weight="500">
+      <text x="159" y="371">곤봉을 끝까지 보고 손잡이를 잡았어요.</text>
+      <text x="159" y="418">무릎을 살짝 굽히며 받아 봐요.</text>
+    </g>
+  </g>
+</g>
+</g>
+<g id="montage-camera">
+<g data-film-tile="hoop" transform="matrix(.48 0 0 .48 7.80 4.36)">
+  <svg width="640" height="468" viewBox="0 0 640 468" overflow="hidden">
+    <rect width="640" height="468" fill="#f5f1e9"/>
+    <use href="#montage-pose-hoop" width="640" height="468"/>
+    <g data-live-slot="hoop"><g id="film-live" opacity="0">
+<rect width="640" height="468" fill="#faf8f4"/>
+<g id="stage-signature" aria-hidden="true" opacity=".095" transform="translate(26 53) scale(2.32)"><image href="./assets/home/plie-signature.svg" width="250" height="133"/></g>
               <g id="stage-lens"><g id="performer">
                 <g data-panel="floor"><path d="M80 409 H551" stroke="#5f4f3d" opacity=".17"/></g>
                 <ellipse data-shape="shadow" cx="228" cy="408" rx="80" ry="2.8" fill="#72695f" opacity=".22"/>
@@ -600,6 +725,39 @@ h1,h2,p{margin:0}
   <use data-aerial="shadow" href="#routine-club" opacity=".105"/>
   <use data-aerial="flight" href="#routine-club"/>
 </g>
+</g></g>
+    <text class="tile-label" x="26" y="434" aria-hidden="true">후프</text>
+    <rect class="tile-edge" x="1" y="1" width="638" height="466"/>
+  </svg>
+</g>
+<g data-film-tile="ball" transform="matrix(.48 0 0 .48 325.00 4.36)">
+  <svg width="640" height="468" viewBox="0 0 640 468" overflow="hidden">
+    <rect width="640" height="468" fill="#f5f1e9"/>
+    <use href="#montage-pose-ball" width="640" height="468"/>
+    <g data-live-slot="ball"></g>
+    <text class="tile-label" x="26" y="434" aria-hidden="true">볼</text>
+    <rect class="tile-edge" x="1" y="1" width="638" height="466"/>
+  </svg>
+</g>
+<g data-film-tile="ribbon" transform="matrix(.48 0 0 .48 7.80 239.00)">
+  <svg width="640" height="468" viewBox="0 0 640 468" overflow="hidden">
+    <rect width="640" height="468" fill="#f5f1e9"/>
+    <use href="#montage-pose-ribbon" width="640" height="468"/>
+    <g data-live-slot="ribbon"></g>
+    <text class="tile-label" x="26" y="434" aria-hidden="true">리본</text>
+    <rect class="tile-edge" x="1" y="1" width="638" height="466"/>
+  </svg>
+</g>
+<g data-film-tile="clubs" transform="matrix(.48 0 0 .48 325.00 239.00)">
+  <svg width="640" height="468" viewBox="0 0 640 468" overflow="hidden">
+    <rect width="640" height="468" fill="#f5f1e9"/>
+    <use href="#montage-pose-clubs" width="640" height="468"/>
+    <g data-live-slot="clubs"></g>
+    <text class="tile-label" x="26" y="434" aria-hidden="true">곤봉</text>
+    <rect class="tile-edge" x="1" y="1" width="638" height="466"/>
+  </svg>
+</g>
+</g>
             </svg>
 <div class="copy">
   <div class="captions">
@@ -621,10 +779,14 @@ h1,h2,p{margin:0}
     <div class="caption" data-key="clubs" data-start=".745" data-still=".882" aria-hidden="true">
       <p class="term">보호자에게 전하는 월간 기록</p>
       <h2>수업에서 자란 모습,<br>집에서도 함께 봐요</h2>
-      <p class="lesson">곤봉을 받는 손이 얼마나 안정됐는지, 다음엔 무엇을 연습할지 선생님이 월간 리포트에 담아 전해요.</p>
+      <p class="lesson report-intro">후프부터 곤봉까지, 수업에서 달라진 모습과 다음 연습 목표를 한 장에 모아 부모님께 전해요.</p>
+      <p class="lesson report-transcript"><strong>수업 관찰</strong> 곤봉을 끝까지 보고 손잡이를 잡았어요.<br><strong>다음 연습</strong> 무릎을 살짝 굽히며 받아 봐요.</p>
     </div>
   </div>
-  <a class="story-jump" href="#class-path">반별 수업 보기</a>
+  <div class="story-actions">
+    <a class="story-jump" href="#class-path">반별 수업 보기</a>
+    <a class="story-jump" href="./assets/reports/sample-report-2.png" data-view-report>성장 리포트 보기</a>
+  </div>
 </div>
 </div>
 <div class="dock" hidden>
@@ -1442,8 +1604,29 @@ const chapterMs = 3200;
 const chapters = captions.map(element => ({
   key: element.dataset.key, start: Number(element.dataset.start), still: Number(element.dataset.still)
 }));
-const duration = chapters.length * chapterMs;
+const introMs = 620;
+const sceneEnd = introMs + chapterMs * chapters.length;
+const gatherMs = 140;
+const formMs = 640;
+const reportStart = sceneEnd + gatherMs + formMs;
+const reportHold = 2650;
+const returnMs = 480;
+const duration = reportStart + reportHold + returnMs;
+const zoomMs = 380;
 const clamp01 = value => Math.max(0, Math.min(1, value));
+function easeCut(value) {
+  const t = clamp01(value);
+  return t * t * (3 - 2 * t);
+}
+const mosaic = document.getElementById('montage-camera');
+const tileFrames = [...mosaic.querySelectorAll('[data-film-tile]')].map(tile => tile.transform.baseVal.getItem(0).matrix);
+const reportWindow = document.getElementById('growth-window');
+const liveFrame = document.getElementById('film-live');
+const reportSheet = document.getElementById('growth-sheet');
+const liveSlots = [...mosaic.querySelectorAll('[data-live-slot]')];
+const reportLink = story.querySelector('[data-view-report]');
+let pinnedReport = false;
+
 
 function clubShot(time, pose, equipment) {
   if (time < .756 || time >= .972) return null;
@@ -1482,12 +1665,30 @@ let frameId = 0;
 let lastTick = null;
 
 function paintFilm() {
-  const index = Math.floor(playhead / chapterMs);
+  const elapsed = Math.max(0, playhead - introMs);
+  const index = Math.min(chapters.length - 1, Math.floor(elapsed / chapterMs));
   const chapter = chapters[index];
-  const fraction = (playhead % chapterMs) / chapterMs;
-  const end = chapters[index+1]?.start ?? 1;
-  const time = reduced.matches && !playing ? chapter.still : mix(chapter.start, end, fraction);
+  const localMs = Math.min(elapsed - index * chapterMs, chapterMs);
+  const fraction = localMs / chapterMs;
+  const scene = playhead >= introMs && playhead < sceneEnd;
+  const inReturn = playhead >= reportStart + reportHold;
+  const reportScale = inReturn
+    ? 1 - easeCut((playhead - reportStart - reportHold) / returnMs)
+    : easeCut((playhead - sceneEnd - gatherMs) / formMs);
+  let focus = scene ? easeCut(Math.min(localMs, chapterMs - localMs) / zoomMs) : 0;
+  let paper = reportScale;
+  if (reduced.matches) {
+    focus = scene ? 1 : 0;
+    paper = playhead >= reportStart && !inReturn ? 1 : 0;
+  }
+  const phase = playhead < introMs ? 'overview' : scene ? 'focus' :
+    playhead < sceneEnd + gatherMs ? 'gather' : playhead < reportStart ? 'forming' :
+    inReturn ? 'return' : 'report';
+  if (illustration.dataset.phase !== phase) illustration.dataset.phase = phase;
+  story.toggleAttribute('data-reading-sheet', paper >= .98);
+
   if (index !== activeIndex) {
+    liveSlots[index].append(liveFrame);
     captions.forEach((el,i) => el.setAttribute('aria-hidden',String(i !== index)));
     buttons.forEach((button,i) => {
       button.setAttribute('aria-pressed',String(i === index));
@@ -1497,6 +1698,29 @@ function paintFilm() {
     activeIndex = index;
   }
   buttons[index].style.setProperty('--elapsed',fraction.toFixed(3));
+
+  // A zoom moves the entire contact sheet. The same four cells then fit
+  // the reserved 308 x 225.225 window on the report, without being swapped.
+  const cell = tileFrames[index];
+  const scale = 1 + (1 / cell.a - 1) * focus + (reportWindow.width.baseVal.value / 640 - 1) * paper;
+  const x = -cell.e / cell.a * focus + reportWindow.x.baseVal.value * paper;
+  const y = -cell.f / cell.d * focus + reportWindow.y.baseVal.value * paper;
+  mosaic.setAttribute('transform','translate(' + x + ' ' + y + ') scale(' + scale + ')');
+  mosaic.style.setProperty('--edge-opacity', (1 - focus).toFixed(3));
+  mosaic.style.setProperty('--label-opacity', ((1 - focus) * (1 - paper)).toFixed(3));
+  reportSheet.setAttribute('opacity',paper.toFixed(3));
+  // Match dissolve the held pose at the edge of each cut while it is small.
+  const liveOpacity = easeCut(focus / .55);
+  liveFrame.setAttribute('opacity',liveOpacity.toFixed(3));
+  if (!scene) {
+    const text = paper >= .5
+      ? '월간 성장 리포트 예시. 네 기구의 연습 장면, 수업 관찰과 다음 연습 목표를 한 장에 담았습니다. 곤봉을 끝까지 보고 손잡이를 잡았어요. 다음에는 무릎을 살짝 굽히며 받아 봐요.'
+      : '후프, 볼, 리본, 곤봉을 연습하는 네 장면이 두 줄로 나란히 놓여 있습니다.';
+    if (description.textContent !== text) description.textContent = text;
+    return;
+  }
+  const end = chapters[index+1]?.start ?? 1;
+  const time = reduced.matches && !playing ? chapter.still : mix(chapter.start, end, fraction);
   const pose = shapes(time);
   for (const key of ['farLeg','farArm','nearLeg','torso','seam','nearArm']) {
     nodes[key].setAttribute('d',pose[key]);
@@ -1523,28 +1747,63 @@ function syncClock() {
   if (frameId) cancelAnimationFrame(frameId);
   frameId = 0;
   lastTick = null;
+  reportLink.setAttribute('href',pinnedReport ? '#routine' : '#growth-report');
+  reportLink.textContent = pinnedReport ? '연기 처음부터 보기' : '성장 리포트 보기';
   playButton.dataset.playing = String(playing);
   playLabel.textContent = playing ? '일시정지' : '재생';
   playButton.setAttribute('aria-label', playing ? '기구 연기 일시정지' : '기구 연기 재생');
   if (playing && onScreen && !document.hidden) frameId = requestAnimationFrame(tick);
 }
 function showChapter(index) {
-  playhead = index * chapterMs;
+  pinnedReport = false;
+  playhead = introMs + index * chapterMs;
+  playing = !reduced.matches;
+  paintFilm();
+  syncClock();
+}
+function showFinishedReport() {
+  pinnedReport = true;
+  playhead = reportStart;
+  playing = false;
+  paintFilm();
+  syncClock();
+}
+function replayOverview() {
+  pinnedReport = false;
+  playhead = 0;
   playing = !reduced.matches;
   paintFilm();
   syncClock();
 }
 function followSceneLink() {
   const index = chapters.findIndex(chapter => '#' + chapter.key === location.hash);
-  if (index < 0) return;
-  story.scrollIntoView({block:'start',behavior:'instant'});
-  showChapter(index);
+  if (location.hash === '#growth-report') {
+    story.scrollIntoView({block:'start',behavior:'instant'});
+    showFinishedReport();
+  } else if (index >= 0) {
+    story.scrollIntoView({block:'start',behavior:'instant'});
+    showChapter(index);
+  } else if (pinnedReport) {
+    replayOverview();
+  }
 }
+reportLink.addEventListener('click',event => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  const target = pinnedReport ? '#routine' : '#growth-report';
+  if (location.hash !== target) history.pushState(null,'',target);
+  if (pinnedReport) replayOverview();
+  else showFinishedReport();
+});
 buttons.forEach((button,index) => button.addEventListener('click', () => {
   history.replaceState(history.state,'','#' + chapters[index].key);
   showChapter(index);
 }));
 playButton.addEventListener('click', () => {
+  if (pinnedReport) {
+    pinnedReport = false;
+    history.replaceState(history.state,'','#routine');
+  }
   playing = !playing;
   syncClock();
 });
@@ -1577,7 +1836,7 @@ const stageObserver = new IntersectionObserver(([entry]) => {
 }, {threshold:0});
 stageObserver.observe(illustration);
 reduced.addEventListener('change',() => {
-  playing = !reduced.matches;
+  playing = !pinnedReport && !reduced.matches;
   paintFilm();
   syncClock();
 });
