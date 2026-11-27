@@ -126,6 +126,13 @@ h1,h2,p{margin:0}
   gap: clamp(32px, 5.5vw, 96px);
   align-items: center;
 }
+.film-surface { position: relative; display: grid; min-width: 0; }
+.film-native { position: absolute; top: 0; right: 0; bottom: 0; left: 0; pointer-events: none; }
+.film-native img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.story[data-vector] .film-native { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .story:not([data-native-motion]) .film-native { display: none; }
+}
 .art {
   display: block;
   width: 100%;
@@ -296,6 +303,12 @@ h1,h2,p{margin:0}
   .play { min-width: 44px; }
   .play-label { display: none; }
 }
+@media (max-width: 520px) and (prefers-reduced-motion: reduce) {
+  .dock { flex-wrap: wrap; }
+  .timeline { flex: 1 1 100%; }
+  .play { padding-inline: 12px; }
+  .play-label { display: inline; }
+}
 @media (max-width: 370px) {
   .brand span { display: none; }
   .timeline { gap: 2px; }
@@ -465,6 +478,7 @@ h1,h2,p{margin:0}
       <div class="stage">
         <div class="stage-inner">
           <div class="composition">
+            <div class="film-surface">
             <svg id="routine-film" class="art" viewBox="0 0 640 468" role="img" aria-labelledby="pose-description">
               <title id="pose-description">후프, 볼, 리본, 곤봉으로 연습하는 네 장면</title>
 <defs>
@@ -761,6 +775,11 @@ h1,h2,p{margin:0}
 </g>
 </g>
             </svg>
+              <picture class="film-native" aria-hidden="true">
+                <source media="(prefers-reduced-motion: reduce)" srcset="./assets/home/plie-signature.svg">
+                <img src="./assets/home/plie-routine-loop.gif" width="400" height="292" alt="">
+              </picture>
+            </div>
 <div class="copy">
   <div class="captions">
     <div class="caption" data-key="hoop" data-start="0" data-still=".15" aria-hidden="false">
@@ -1341,7 +1360,11 @@ document.addEventListener('keydown',event => {
     menuToggle.focus();
   }
 });
-matchMedia('(min-width: 941px)').addEventListener('change', () => setMenu(false));
+function watchMedia(query, listener) {
+  if (query.addEventListener) query.addEventListener('change', listener);
+  else if (query.addListener) query.addListener(listener);
+}
+watchMedia(matchMedia('(min-width: 941px)'), () => setMenu(false));
 
 const routineDescription = [
   ...[
@@ -1661,10 +1684,18 @@ function directCamera(time, pose, equipment, key) {
 
 let playhead = 0;
 let activeIndex = -1;
-let playing = !reduced.matches;
+// In reduced-motion mode, remember an explicit request to autoplay on this device.
+const preferenceKey = 'plie-home-reduced-autoplay';
+let allowReducedPlayback = false;
+try { allowReducedPlayback = localStorage.getItem(preferenceKey) === 'on'; } catch {}
+function wantsAutoplay() { return !reduced.matches || allowReducedPlayback; }
+let playing = wantsAutoplay();
 let onScreen = false;
 let frameId = 0;
 let lastTick = null;
+let watchdogId = 0;
+let vectorFailed = false;
+const defaultReportUrl = reportLink.getAttribute('href');
 
 function paintFilm() {
   const elapsed = Math.max(0, playhead - introMs);
@@ -1734,47 +1765,102 @@ function paintFilm() {
   const equipment = apparatusAt(time, pose, chapter.key);
   renderApparatus(performer, equipment);
   directCamera(time, pose, equipment, chapter.key);
-  const words = routineDescription.findLast(([start]) => time >= start)[1];
+  let step = routineDescription.length - 1;
+  while (step > 0 && time < routineDescription[step][0]) step--;
+  const words = routineDescription[step][1];
   if (description.textContent !== words) description.textContent = words;
 }
-function tick(now) {
-  frameId = 0;
-  if (!playing || !onScreen || document.hidden) { lastTick = null; return; }
-  if (lastTick !== null) playhead = (playhead + now - lastTick) % duration;
+function stopClock() {
+  if (frameId && window.cancelAnimationFrame) window.cancelAnimationFrame(frameId);
+  clearTimeout(watchdogId);
+  frameId = watchdogId = 0;
+  lastTick = null;
+}
+function syncNativePlayback() {
+  const explicitMotion = reduced.matches && playing;
+  story.toggleAttribute('data-native-motion', explicitMotion);
+  story.querySelector('.film-native source').media = explicitMotion ? 'not all' : '(prefers-reduced-motion: reduce)';
+  story.toggleAttribute('data-vector', !playing);
+}
+function renderFrame(reveal) {
+  if (vectorFailed) return;
+  try {
+    paintFilm();
+    if (reveal) story.setAttribute('data-vector', '');
+  } catch (error) {
+    // Keep the native film and the ordinary report link usable if SVG rendering fails.
+    vectorFailed = true;
+    stopClock();
+    syncNativePlayback();
+    story.querySelector('.timeline').hidden = true;
+    reportLink.setAttribute('href', defaultReportUrl);
+    reportLink.textContent = '성장 리포트 보기';
+  }
+}
+function advance(now) {
+  playhead = (playhead + Math.max(0, now - lastTick)) % duration;
   lastTick = now;
-  paintFilm();
-  frameId = requestAnimationFrame(tick);
+  renderFrame(playhead > introMs);
+}
+function tick() {
+  frameId = 0;
+  if (lastTick === null) return;
+  advance(performance.now());
+  if (!vectorFailed) frameId = window.requestAnimationFrame(tick);
+}
+function checkClock() {
+  if (lastTick === null) return;
+  const now = performance.now();
+  // Some embedded browsers accept a frame request without delivering it.
+  const useTimer = now - lastTick >= 35;
+  if (useTimer) advance(now);
+  if (!vectorFailed) watchdogId = setTimeout(checkClock, useTimer ? 40 : 150);
 }
 function syncClock() {
-  if (frameId) cancelAnimationFrame(frameId);
-  frameId = 0;
-  lastTick = null;
-  reportLink.setAttribute('href',pinnedReport ? '#routine' : '#growth-report');
-  reportLink.textContent = pinnedReport ? '연기 처음부터 보기' : '성장 리포트 보기';
+  stopClock();
+  if (!vectorFailed) {
+    reportLink.setAttribute('href',pinnedReport ? '#routine' : '#growth-report');
+    reportLink.textContent = pinnedReport ? '연기 처음부터 보기' : '성장 리포트 보기';
+  } else {
+    syncNativePlayback();
+  }
   playButton.dataset.playing = String(playing);
-  playLabel.textContent = playing ? '일시정지' : '재생';
-  playButton.setAttribute('aria-label', playing ? '기구 연기 일시정지' : '기구 연기 재생');
-  if (playing && onScreen && !document.hidden) frameId = requestAnimationFrame(tick);
+  const playText = reduced.matches && !playing ? '자동재생 켜기' : '재생';
+  playLabel.textContent = playing ? '일시정지' : playText;
+  playButton.setAttribute('aria-label', playing ? '기구 연기 일시정지' : '기구 연기 ' + playText);
+  if (!playing) story.setAttribute('data-vector', '');
+  if (!playing || !onScreen || document.hidden || vectorFailed) return;
+  lastTick = performance.now();
+  if (window.requestAnimationFrame) frameId = window.requestAnimationFrame(tick);
+  watchdogId = setTimeout(checkClock, 150);
+}
+function updateVisibility() {
+  const box = illustration.getBoundingClientRect();
+  const visible = !document.hidden && box.height > 0 && box.bottom > 0 && box.top < window.innerHeight;
+  if (onScreen !== visible) {
+    onScreen = visible;
+    syncClock();
+  }
 }
 function showChapter(index) {
   pinnedReport = false;
   playhead = introMs + index * chapterMs;
-  playing = !reduced.matches;
-  paintFilm();
+  playing = wantsAutoplay();
+  renderFrame(true);
   syncClock();
 }
 function showFinishedReport() {
   pinnedReport = true;
   playhead = reportStart;
   playing = false;
-  paintFilm();
+  renderFrame(true);
   syncClock();
 }
 function replayOverview() {
   pinnedReport = false;
   playhead = 0;
-  playing = !reduced.matches;
-  paintFilm();
+  playing = wantsAutoplay();
+  renderFrame(true);
   syncClock();
 }
 function followSceneLink() {
@@ -1790,7 +1876,7 @@ function followSceneLink() {
   }
 }
 reportLink.addEventListener('click',event => {
-  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  if (vectorFailed || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
   const target = pinnedReport ? '#routine' : '#growth-report';
   if (location.hash !== target) history.pushState(null,'',target);
@@ -1807,6 +1893,13 @@ playButton.addEventListener('click', () => {
     history.replaceState(history.state,'','#routine');
   }
   playing = !playing;
+  if (reduced.matches) {
+    allowReducedPlayback = playing;
+    try {
+      if (playing) localStorage.setItem(preferenceKey, 'on');
+      else localStorage.removeItem(preferenceKey);
+    } catch {}
+  }
   syncClock();
 });
 document.querySelector('.pose-trio').addEventListener('click',event => {
@@ -1819,33 +1912,30 @@ document.querySelector('.pose-trio').addEventListener('click',event => {
 });
 window.addEventListener('hashchange',followSceneLink);
 window.addEventListener('pageshow',event => {
-  if (event.persisted) {
-    const box = illustration.getBoundingClientRect();
-    onScreen = box.bottom > 0 && box.top < innerHeight;
-  } else {
-    followSceneLink();
-  }
-  syncClock();
+  if (!event.persisted) followSceneLink();
+  updateVisibility();
 });
 window.addEventListener('pagehide',() => {
   onScreen = false;
   syncClock();
 });
-document.addEventListener('visibilitychange',syncClock);
-const stageObserver = new IntersectionObserver(([entry]) => {
-  onScreen = entry.isIntersecting;
-  syncClock();
-}, {threshold:0});
-stageObserver.observe(illustration);
-reduced.addEventListener('change',() => {
-  playing = !pinnedReport && !reduced.matches;
-  paintFilm();
+document.addEventListener('visibilitychange',updateVisibility);
+window.addEventListener('scroll',updateVisibility,{passive:true});
+window.addEventListener('resize',updateVisibility);
+window.addEventListener('load',updateVisibility);
+if (typeof IntersectionObserver === 'function') {
+  new IntersectionObserver(updateVisibility).observe(illustration);
+}
+watchMedia(reduced,() => {
+  playing = !pinnedReport && wantsAutoplay();
+  renderFrame(!playing);
   syncClock();
 });
 document.documentElement.classList.add('enhanced');
 story.querySelector('.dock').hidden = false;
-paintFilm();
-syncClock();
+renderFrame(!playing);
+updateVisibility();
+if (!onScreen) syncClock();
   </script>
   <script src="./content-config.js"></script>
   <script src="./content.js?v=20261127-home"></script>
