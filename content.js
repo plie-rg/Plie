@@ -51,8 +51,20 @@
     const url = safeUrl(post.url);
     if (!url) return '';
     const gallery = post.displayMode === 'gallery';
+    return `<article class="journal-card"><a href="${esc(url)}" class="journal-photo" aria-label="${esc(post.title)}">${image ? `<img src="${esc(image)}" alt="${esc(post.title)}" loading="lazy" decoding="async">` : '<span>plié.</span>'}${gallery ? '<span class="journal-kind">사진첩</span>' : ''}</a><div class="journal-copy"><div class="journal-meta"><span>${categories[post.category] || '플리에 소식'}</span>${dateTag(post) || '<span>행사 기록</span>'}</div><h2><a href="${esc(url)}">${esc(post.title)}</a></h2><p>${esc(post.excerpt)}</p><a class="journal-read" href="${esc(url)}">${gallery ? '사진첩 보기' : '이야기 읽기'} ↗</a></div></article>`;
+  }
+  function dateTag(post) {
     const date = calendarDate(post.publishedAt);
-    return `<article class="journal-card"><a href="${esc(url)}" class="journal-photo" aria-label="${esc(post.title)}">${image ? `<img src="${esc(image)}" alt="${esc(post.title)}" loading="lazy" decoding="async">` : '<span>plié.</span>'}${gallery ? '<span class="journal-kind">사진첩</span>' : ''}</a><div class="journal-copy"><div class="journal-meta"><span>${categories[post.category] || '플리에 소식'}</span>${date ? `<time datetime="${esc(date)}" title="최초 게시일">${esc(date.replaceAll('-','.'))}</time>` : '<span>행사 기록</span>'}</div><h2><a href="${esc(url)}">${esc(post.title)}</a></h2><p>${esc(post.excerpt)}</p><a class="journal-read" href="${esc(url)}">${gallery ? '사진첩 보기' : '이야기 읽기'} ↗</a></div></article>`;
+    return date ? `<time datetime="${esc(date)}" title="최초 게시일">${esc(date.replaceAll('-','.'))}</time>` : '';
+  }
+  function row(post) {
+    const albumLabels = {competition:'대회 앨범',event:'행사 앨범'};
+    const label = post.displayMode === 'gallery' ? albumLabels[post.category] || '사진첩' : categories[post.category] || '플리에 소식';
+    return `<li><a href="${esc(safeUrl(post.url))}"><span>${esc(label)}</span><h3>${esc(post.title)}</h3>${dateTag(post)}</a></li>`;
+  }
+  function statusText(section, message) {
+    const tag = section.dataset.cmsLayout === 'rows' ? 'li' : 'p';
+    return `<${tag} class="journal-empty" role="status">${esc(message)}</${tag}>`;
   }
   async function start() {
     try {
@@ -66,7 +78,8 @@
         .sort(newestPublication);
       document.querySelectorAll('[data-cms-section]').forEach(section => {
         const home = section.dataset.cmsSection === 'home';
-        if (home && !posts.length) return;
+        const rows = section.dataset.cmsLayout === 'rows';
+        if (home && !posts.length && !rows) return;
         section.hidden = false;
         const grid = section.querySelector('[data-cms-grid]');
         const filter = section.querySelector('[data-cms-filter]');
@@ -78,9 +91,11 @@
           let visible = posts.filter(p => (category === 'all' || p.category === category)
             && (!format || format.value === 'all' || (p.displayMode || 'story') === format.value)
             && (!search || `${p.title} ${p.excerpt}`.toLowerCase().includes(search.value.trim().toLowerCase())));
+          if (rows) visible = visible.filter(p => safeUrl(p.url));
           if (home) visible = visible.slice(0,3);
           if (count) count.textContent = `${visible.length}개의 소식`;
-          grid.innerHTML = visible.length ? visible.map(card).join('') : '<p class="journal-empty">조건에 맞는 소식이 없습니다.</p>';
+          grid.innerHTML = visible.length ? visible.map(rows ? row : card).join('') :
+            statusText(section, home ? '아직 등록된 소식이 없습니다.' : '조건에 맞는 소식이 없습니다.');
         };
         if (filter) filter.querySelectorAll('button').forEach(button => button.onclick = () => {
           category = button.dataset.category;
@@ -95,9 +110,10 @@
         draw();
       });
     } catch {
-      document.querySelectorAll('[data-cms-section="news"]').forEach(section => {
+      document.querySelectorAll('[data-cms-section]').forEach(section => {
+        if (section.dataset.cmsSection !== 'news' && section.dataset.cmsLayout !== 'rows') return;
         section.hidden = false;
-        section.querySelector('[data-cms-grid]').innerHTML = '<p class="journal-empty" role="status">소식을 불러오지 못했습니다. 잠시 후 새로고침해 주세요.</p>';
+        section.querySelector('[data-cms-grid]').innerHTML = statusText(section, '소식을 불러오지 못했습니다. 잠시 후 새로고침해 주세요.');
       });
     }
   }
